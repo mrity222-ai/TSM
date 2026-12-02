@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail, Clock, ShieldAlert, CheckCircle2, Send } from 'lucide-react';
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
@@ -36,7 +35,6 @@ export default function ContactPage() {
           <div className="md:col-span-5 space-y-4">
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
               <div className="flex items-center gap-2 text-xs font-extrabold uppercase text-slate-800">
-                <Mail className="w-4 h-4 text-blue-600" />
                 <span>Editorial &amp; General Desk</span>
               </div>
               <a
@@ -52,7 +50,6 @@ export default function ContactPage() {
 
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
               <div className="flex items-center gap-2 text-xs font-extrabold uppercase text-slate-800">
-                <Clock className="w-4 h-4 text-emerald-600" />
                 <span>Response Time</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
@@ -62,7 +59,6 @@ export default function ContactPage() {
 
             <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
               <div className="flex items-center gap-2 text-xs font-extrabold uppercase text-amber-900">
-                <ShieldAlert className="w-4 h-4 text-amber-600" />
                 <span>Advisory Notice</span>
               </div>
               <p className="text-xs text-amber-900/90 leading-relaxed">
@@ -75,7 +71,6 @@ export default function ContactPage() {
           <div className="md:col-span-7">
             {submitted ? (
               <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-3">
-                <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
                 <h2 className="text-lg font-bold text-slate-900">Message Received</h2>
                 <p className="text-xs sm:text-sm text-slate-600">
                   Thank you, <strong>{name}</strong>. Your message has been logged for our editorial team. We will reply to <strong>{email}</strong> shortly.
@@ -102,7 +97,7 @@ export default function ContactPage() {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Enter your name"
+                    placeholder=""
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600"
                   />
                 </div>
@@ -116,7 +111,7 @@ export default function ContactPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
+                    placeholder=""
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600"
                   />
                 </div>
@@ -146,7 +141,7 @@ export default function ContactPage() {
                     required
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Write your message here..."
+                    placeholder=""
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600"
                   />
                 </div>
@@ -155,7 +150,7 @@ export default function ContactPage() {
                   type="submit"
                   className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#0B1C2D] hover:bg-blue-700 text-white text-xs font-extrabold uppercase tracking-wider transition"
                 >
-                  <Send className="w-3.5 h-3.5" /> Send Message
+                  Send Message
                 </button>
               </form>
             )}

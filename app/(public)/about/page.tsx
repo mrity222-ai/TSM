@@ -1,6 +1,5 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import { ShieldCheck, BarChart3, Calculator, Users } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'About Us – Editorial Mission & Research Standards | The Stock Times',
@@ -37,7 +36,6 @@ export default function AboutPage() {
         <div className="grid sm:grid-cols-2 gap-4 pt-2">
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-              <BarChart3 className="w-4 h-4 text-blue-600" />
               <span>Data-First Market Coverage</span>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -47,7 +45,6 @@ export default function AboutPage() {
 
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
               <span>Editorial Independence</span>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -57,7 +54,6 @@ export default function AboutPage() {
 
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-              <Calculator className="w-4 h-4 text-indigo-600" />
               <span>Free Financial Tools</span>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -67,7 +63,6 @@ export default function AboutPage() {
 
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
             <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-              <Users className="w-4 h-4 text-amber-600" />
               <span>Our Editorial Desk</span>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">

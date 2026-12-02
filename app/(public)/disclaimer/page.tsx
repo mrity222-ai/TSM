@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import { AlertTriangle } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Financial & Investment Disclaimer | The Stock Times',
@@ -22,8 +21,7 @@ export default function DisclaimerPage() {
         </header>
 
         {/* Highlighted Compliance Notice */}
-        <div className="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+        <div className="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-xl">
           <p className="text-xs sm:text-sm text-amber-950 font-semibold leading-relaxed">
             No SEBI-Registered Investment Advice: The Stock Times (thestocktimes.online) is an independent financial news and educational portal. Neither the website nor its authors are registered with the Securities and Exchange Board of India (SEBI) as an Investment Adviser or Research Analyst.
           </p>

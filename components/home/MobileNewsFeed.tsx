@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import DynamicAdSlot from '@/components/ads/DynamicAdSlot';
 import { FINANCIAL_TOOLS } from '@/lib/tools/toolsData';
-import { Calculator, Search, ArrowRight, TrendingUp, Flame } from 'lucide-react';
 
 interface MobileNewsFeedProps {
   articles: any[];
@@ -41,14 +40,13 @@ export default function MobileNewsFeed({
       {(searchFocus || q) && (
         <form action="/" method="GET">
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               name="q"
               defaultValue={q || ''}
               autoFocus={searchFocus}
-              placeholder="Search stocks, IPOs, finance tools..."
-              className="w-full pl-9 pr-4 py-2 rounded-full bg-white border border-slate-300 text-xs focus:outline-none focus:border-[#0B1C2D]"
+              placeholder=""
+              className="w-full px-4 py-2 rounded-full bg-white border border-slate-300 text-xs focus:outline-none focus:border-[#0B1C2D]"
             />
           </div>
         </form>
@@ -123,18 +121,6 @@ export default function MobileNewsFeed({
                 </span>
               </div>
 
-              {featuredBrief.featured_image && (
-                <div className="aspect-[16/9] rounded-xl overflow-hidden bg-slate-100">
-                  <img
-                    src={featuredBrief.featured_image}
-                    alt={featuredBrief.image_alt || featuredBrief.title}
-                    className="w-full h-full object-cover"
-                    fetchPriority="high"
-                    decoding="async"
-                  />
-                </div>
-              )}
-
               <h1 className="text-lg font-serif font-bold leading-snug text-slate-950">
                 {featuredBrief.title}
               </h1>
@@ -142,19 +128,19 @@ export default function MobileNewsFeed({
               <div className="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
                 <span>{featuredBrief.author_name || 'The Stock Times'}</span>
                 <span className="font-bold text-blue-600 inline-flex items-center gap-1">
-                  Read Analysis <ArrowRight className="w-3.5 h-3.5" />
+                  Read Analysis
                 </span>
               </div>
             </Link>
           )}
 
-          {/* 3. LATEST COVERAGE (Right-Thumbnail Clean List) */}
+          {/* 3. LATEST COVERAGE (Clean Text List) */}
           {latestCoverage.length > 0 && (
             <section className="space-y-2">
               <div className="flex items-center justify-between border-b border-slate-200 pb-1.5">
                 <h2 className="text-base font-extrabold text-slate-950">Latest Coverage</h2>
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
-                  <TrendingUp className="w-3.5 h-3.5" /> Top Stories
+                  Top Stories
                 </span>
               </div>
 
@@ -163,7 +149,7 @@ export default function MobileNewsFeed({
                   <Link
                     key={item.id}
                     href={getHref(item)}
-                    className="flex items-center justify-between gap-3 py-3"
+                    className="block py-3"
                   >
                     <div className="flex-1 min-w-0 space-y-1">
                       <span className="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 block">
@@ -176,16 +162,6 @@ export default function MobileNewsFeed({
                         {item.author_name || 'The Stock Times'}
                       </span>
                     </div>
-
-                    {item.featured_image && (
-                      <img
-                        src={item.featured_image}
-                        alt={item.image_alt || item.title}
-                        className="w-20 h-16 rounded-xl object-cover shrink-0 bg-slate-100"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    )}
                   </Link>
                 ))}
               </div>
@@ -200,12 +176,11 @@ export default function MobileNewsFeed({
             <section className="bg-[#0B1C2D] text-white rounded-2xl p-3.5 space-y-2.5">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-1.5">
-                  <Flame className="w-4 h-4 text-amber-400" />
                   <h2 className="text-xs font-extrabold uppercase tracking-wider">
                     60-Second Market Snapshots
                   </h2>
                 </div>
-                <span className="text-[10px] text-emerald-400 font-bold">Swipe →</span>
+                <span className="text-[10px] text-emerald-400 font-bold">Swipe</span>
               </div>
 
               <div className="flex gap-2.5 overflow-x-auto snap-x">
@@ -224,7 +199,7 @@ export default function MobileNewsFeed({
                       </h3>
                     </div>
                     <span className="text-xs font-bold text-emerald-400">
-                      Quick Read →
+                      Quick Read
                     </span>
                   </Link>
                 ))}
@@ -236,7 +211,6 @@ export default function MobileNewsFeed({
           <section className="bg-white border border-slate-200/90 rounded-2xl p-3.5 space-y-2.5 shadow-2xs">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
-                <Calculator className="w-4 h-4 text-emerald-600" />
                 <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-950">
                   WEALTH MANAGEMENT TOOLS
                 </h2>
@@ -302,7 +276,7 @@ export default function MobileNewsFeed({
                   <Link
                     key={item.id}
                     href={getHref(item)}
-                    className="flex items-center justify-between gap-3 py-3"
+                    className="block py-3"
                   >
                     <div className="flex-1 min-w-0 space-y-1">
                       <span className="text-[9px] font-extrabold uppercase tracking-wider text-emerald-700 block">
@@ -312,15 +286,6 @@ export default function MobileNewsFeed({
                         {item.title}
                       </h3>
                     </div>
-                    {item.featured_image && (
-                      <img
-                        src={item.featured_image}
-                        alt={item.image_alt || item.title}
-                        className="w-20 h-16 rounded-xl object-cover shrink-0 bg-slate-100"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    )}
                   </Link>
                 ))}
               </div>

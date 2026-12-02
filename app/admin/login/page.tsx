@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Lock, ShieldCheck } from 'lucide-react';
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
@@ -41,14 +40,9 @@ export default function AdminLoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#0B1C2D] via-[#0F2439] to-[#07131F] p-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 border border-slate-200/80">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="p-3 bg-[#0B1C2D] text-emerald-400 rounded-xl shadow-xs">
-            <Lock className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">The Stock Times CMS</h1>
-            <p className="text-xs text-slate-500 font-medium">Secure Editorial & Executive Terminal</p>
-          </div>
+        <div className="mb-6">
+          <h1 className="text-xl font-extrabold text-slate-900 tracking-tight">The Stock Times CMS</h1>
+          <p className="text-xs text-slate-500 font-medium">Secure Editorial &amp; Executive Terminal</p>
         </div>
 
         {error && (
@@ -68,7 +62,7 @@ export default function AdminLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0B1C2D] focus:ring-2 focus:ring-slate-900/10 outline-none text-slate-900 text-xs font-medium transition"
-              placeholder="Enter your registered email"
+              placeholder=""
               autoComplete="username"
             />
           </div>
@@ -82,7 +76,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0B1C2D] focus:ring-2 focus:ring-slate-900/10 outline-none text-slate-900 text-xs font-medium transition"
-              placeholder="••••••••"
+              placeholder=""
               autoComplete="current-password"
             />
           </div>
@@ -95,8 +89,7 @@ export default function AdminLoginPage() {
           </button>
         </form>
 
-        <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-1.5 text-[11px] text-slate-500 font-medium text-center">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+        <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center text-[11px] text-slate-500 font-medium text-center">
           <span>Authorized Personnel Only · 256-bit TLS Encrypted</span>
         </div>
       </div>

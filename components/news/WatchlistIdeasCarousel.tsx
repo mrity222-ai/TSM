@@ -2,7 +2,6 @@
 
 import { useRef } from 'react';
 import Link from 'next/link';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export interface WatchlistIdeaCard {
   id: string;
@@ -43,7 +42,6 @@ export default function WatchlistIdeasCarousel({
           className="inline-flex items-center gap-1 text-lg sm:text-xl font-extrabold text-slate-950 hover:text-blue-700 transition tracking-tight"
         >
           <span>Trending Watchlist Ideas</span>
-          <ChevronRight className="w-5 h-5 text-slate-700 mt-0.5" />
         </Link>
 
         <div className="flex items-center gap-1.5">
@@ -51,17 +49,17 @@ export default function WatchlistIdeasCarousel({
             type="button"
             onClick={() => handleSlide('left')}
             aria-label="Previous Watchlist Ideas"
-            className="w-8 h-8 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-950 flex items-center justify-center transition shadow-2xs active:scale-95"
+            className="px-2.5 h-8 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-950 text-xs font-bold flex items-center justify-center transition shadow-2xs active:scale-95"
           >
-            <ChevronLeft className="w-4 h-4" />
+            Prev
           </button>
           <button
             type="button"
             onClick={() => handleSlide('right')}
             aria-label="Next Watchlist Ideas"
-            className="w-8 h-8 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-950 flex items-center justify-center transition shadow-2xs active:scale-95"
+            className="px-2.5 h-8 rounded-full border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-950 text-xs font-bold flex items-center justify-center transition shadow-2xs active:scale-95"
           >
-            <ChevronRight className="w-4 h-4" />
+            Next
           </button>
         </div>
       </div>
@@ -75,24 +73,13 @@ export default function WatchlistIdeasCarousel({
           <Link
             key={item.id}
             href={item.href}
-            className="group min-w-[270px] sm:min-w-[320px] md:min-w-[calc((100%-2.5rem)/3)] max-w-[calc((100%-2.5rem)/3)] snap-start shrink-0 space-y-2.5"
+            className="group min-w-[270px] sm:min-w-[320px] md:min-w-[calc((100%-2.5rem)/3)] max-w-[calc((100%-2.5rem)/3)] snap-start shrink-0 rounded-xl border border-slate-200 bg-white p-4 space-y-2.5 hover:border-slate-300 transition"
           >
-            {/* 16:9 Image with Bottom Dark Gradient + White Title Inside */}
-            <div className="relative aspect-[16/9] w-full rounded-md overflow-hidden bg-slate-900">
-              <img
-                src={item.imageUrl}
-                alt={item.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                loading="lazy"
-                decoding="async"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-              <h3 className="absolute bottom-3 left-3.5 right-3.5 text-base sm:text-lg font-extrabold text-white leading-snug line-clamp-2 drop-shadow-xs">
-                {item.title}
-              </h3>
-            </div>
+            <h3 className="text-base sm:text-lg font-extrabold text-slate-950 group-hover:text-blue-700 leading-snug line-clamp-2">
+              {item.title}
+            </h3>
 
-            {/* 3-Line Editorial Summary Below Image */}
+            {/* 3-Line Editorial Summary */}
             <p className="text-xs sm:text-[13px] text-slate-600 group-hover:text-slate-900 leading-relaxed line-clamp-3 transition">
               {item.description}
             </p>

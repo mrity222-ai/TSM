@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
   },
+  other: {
+    'google-adsense-account': process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-5020716602157264',
+  },
 };
 
 export default function RootLayout({
@@ -20,10 +23,17 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const adsenseId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID;
+  const adsenseId = process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-5020716602157264';
 
   return (
     <html lang="en">
+      <head>
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`}
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="antialiased min-h-screen bg-[#F8FAFC] text-slate-900">
         {/* Google Tag Manager (noscript fallback) */}
         <noscript>
@@ -37,17 +47,7 @@ export default function RootLayout({
 
         {children}
 
-        {/* 1. Google AdSense Verification & Auto-Ads Script (Loaded only when valid client ID is provided in .env) */}
-        {adsenseId && (
-          <Script
-            id="google-adsense"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`}
-            crossOrigin="anonymous"
-            strategy="afterInteractive"
-          />
-        )}
-
-        {/* 2. Google Tag Manager / Google Tag (GTM-58JHHLWK) */}
+        {/* Google Tag Manager / Google Tag (GTM-58JHHLWK) */}
         <Script
           id="gtm-script"
           src="https://www.googletagmanager.com/gtm.js?id=GTM-58JHHLWK"

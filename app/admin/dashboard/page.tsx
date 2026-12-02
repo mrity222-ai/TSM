@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Article } from '@/types/database';
-import { Plus, Trash2, Eye, CheckCircle2, Clock, Pencil } from 'lucide-react';
 
 export default function AdminDashboardPage() {
   const [articles, setArticles] = useState<Article[]>([]);
@@ -61,7 +60,6 @@ export default function AdminDashboardPage() {
           href="/admin/articles/new"
           className="flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold rounded-xl transition"
         >
-          <Plus className="w-4 h-4" />
           Write New Article
         </Link>
       </div>
@@ -124,33 +122,27 @@ export default function AdminDashboardPage() {
                             : 'bg-amber-50 text-amber-700 border border-amber-200'
                         }`}
                       >
-                        {article.status === 'published' ? (
-                          <><CheckCircle2 className="w-3.5 h-3.5" /> Published</>
-                        ) : (
-                          <><Clock className="w-3.5 h-3.5" /> Draft</>
-                        )}
+                        {article.status === 'published' ? 'Published' : 'Draft'}
                       </button>
                     </td>
                     <td className="py-3.5 px-4 text-slate-600">
-                      <span className="inline-flex items-center gap-1">
-                        <Eye className="w-3.5 h-3.5 text-slate-400" /> {article.views}
-                      </span>
+                      <span>{article.views}</span>
                     </td>
                     <td className="py-3.5 px-4 text-right">
                       <div className="inline-flex items-center gap-1 justify-end">
                         <Link
                           href={`/admin/articles/${article.id}`}
-                          className="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg transition"
+                          className="px-2 py-1 text-xs font-semibold text-blue-600 hover:bg-blue-50 rounded-lg transition"
                           title="Edit Article"
                         >
-                          <Pencil className="w-4 h-4" />
+                          Edit
                         </Link>
                         <button
                           onClick={() => deleteArticle(article.id)}
-                          className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg transition"
+                          className="px-2 py-1 text-xs font-semibold text-red-500 hover:bg-red-50 rounded-lg transition"
                           title="Delete Article"
                         >
-                          <Trash2 className="w-4 h-4" />
+                          Delete
                         </button>
                       </div>
                     </td>

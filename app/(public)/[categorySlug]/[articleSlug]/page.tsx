@@ -4,20 +4,6 @@ import { Metadata } from 'next';
 import { dbQuery, dbQueryOne } from '@/lib/db';
 import DynamicAdSlot from '@/components/ads/DynamicAdSlot';
 import { FINANCIAL_TOOLS } from '@/lib/tools/toolsData';
-import {
-  Calendar,
-  User,
-  Sparkles,
-  ArrowRight,
-  Flame,
-  Calculator,
-  Clock,
-  ExternalLink,
-  CheckCircle2,
-  Cpu,
-  Wallet,
-  Layers,
-} from 'lucide-react';
 
 export const revalidate = 60;
 
@@ -262,9 +248,6 @@ export default async function ArticleDetailPage({
             {/* E-E-A-T Author & Date Bar */}
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2 pb-3 border-b border-slate-100 text-xs text-slate-500">
               <div className="flex items-center gap-2">
-                <span className="w-7 h-7 rounded-full bg-slate-100 text-slate-700 flex items-center justify-center">
-                  <User className="w-3.5 h-3.5" />
-                </span>
                 <div>
                   <span className="font-bold text-slate-800">{article.author_name}</span>
                   {article.author_role && (
@@ -274,11 +257,8 @@ export default async function ArticleDetailPage({
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-1">
-                  <Clock className="w-3.5 h-3.5 text-slate-400" /> 4 min read
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                <span>4 min read</span>
+                <span>
                   {article.published_at
                     ? new Date(article.published_at).toLocaleDateString('en-US', {
                         month: 'long',
@@ -298,29 +278,16 @@ export default async function ArticleDetailPage({
             </div>
           )}
 
-          {/* Featured Cover Image */}
-          {article.featured_image && (
-            <figure className="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
-              <img
-                src={article.featured_image}
-                alt={article.image_alt || article.title}
-                className="w-full max-h-[440px] object-cover"
-              />
-            </figure>
-          )}
-
           {/* GEO Key Takeaways Box */}
           {keyTakeaways.length > 0 && (
             <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2.5">
-              <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-blue-700">
-                <Sparkles className="w-4 h-4" />
+              <div className="text-xs font-extrabold uppercase tracking-wider text-blue-700">
                 <span>Key Takeaways</span>
               </div>
               <ul className="space-y-2 text-xs sm:text-sm text-slate-700">
                 {keyTakeaways.map((point, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>{point}</span>
+                    <span>• {point}</span>
                   </li>
                 ))}
               </ul>
@@ -336,28 +303,20 @@ export default async function ArticleDetailPage({
             dangerouslySetInnerHTML={{ __html: partOneHtml }}
           />
 
-          {/* 🔥 INLINE TRENDING CARD WITH IMAGE #1 (Inside Left Column) */}
+          {/* INLINE TRENDING CARD #1 (Inside Left Column) */}
           {inlineTrendingOne && (
             <Link
               href={`/${inlineTrendingOne.category_slug}/${inlineTrendingOne.slug}`}
-              className="group flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50/50 border border-slate-200 hover:border-blue-300 transition"
+              className="group flex items-center justify-between gap-3.5 p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50/50 border border-slate-200 hover:border-blue-300 transition"
             >
-              {inlineTrendingOne.featured_image && (
-                <img
-                  src={inlineTrendingOne.featured_image}
-                  alt={inlineTrendingOne.image_alt || inlineTrendingOne.title}
-                  className="w-24 h-16 sm:w-28 sm:h-20 rounded-xl object-cover shrink-0 bg-slate-200"
-                />
-              )}
               <div className="flex-1 min-w-0 space-y-1">
-                <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-amber-600">
-                  <Flame className="w-3 h-3" /> Trending in {inlineTrendingOne.category_name}
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-600 block">
+                  Trending in {inlineTrendingOne.category_name}
                 </span>
                 <h4 className="text-xs sm:text-sm font-serif font-bold text-slate-900 group-hover:text-blue-700 line-clamp-2 leading-snug">
                   {inlineTrendingOne.title}
                 </h4>
               </div>
-              <ArrowRight className="w-4 h-4 text-blue-600 shrink-0 group-hover:translate-x-1 transition" />
             </Link>
           )}
 
@@ -372,19 +331,12 @@ export default async function ArticleDetailPage({
             />
           )}
 
-          {/* 🔥 INLINE PERSONAL FINANCE / TECH SPOTLIGHT WITH IMAGE #2 */}
+          {/* INLINE PERSONAL FINANCE / TECH SPOTLIGHT #2 */}
           {inlineTrendingTwo && (
             <Link
               href={`/${inlineTrendingTwo.category_slug}/${inlineTrendingTwo.slug}`}
-              className="group flex items-center gap-3.5 p-3.5 rounded-2xl bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-200/80 transition"
+              className="group flex items-center justify-between gap-3.5 p-3.5 rounded-2xl bg-emerald-50/50 hover:bg-emerald-50 border border-emerald-200/80 transition"
             >
-              {inlineTrendingTwo.featured_image && (
-                <img
-                  src={inlineTrendingTwo.featured_image}
-                  alt={inlineTrendingTwo.image_alt || inlineTrendingTwo.title}
-                  className="w-24 h-16 sm:w-28 sm:h-20 rounded-xl object-cover shrink-0 bg-slate-200"
-                />
-              )}
               <div className="flex-1 min-w-0 space-y-1">
                 <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 block">
                   Recommended · {inlineTrendingTwo.category_name}
@@ -393,7 +345,6 @@ export default async function ArticleDetailPage({
                   {inlineTrendingTwo.title}
                 </h4>
               </div>
-              <ArrowRight className="w-4 h-4 text-emerald-700 shrink-0 group-hover:translate-x-1 transition" />
             </Link>
           )}
 
@@ -420,7 +371,7 @@ export default async function ArticleDetailPage({
                 rel="nofollow sponsored noopener"
                 className="shrink-0 inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition"
               >
-                {article.affiliate_cta || 'Explore Now'} <ExternalLink className="w-3.5 h-3.5" />
+                {article.affiliate_cta || 'Explore Now'}
               </a>
             </div>
           )}
@@ -471,11 +422,10 @@ export default async function ArticleDetailPage({
           {/* 1. Top Sidebar Ad Slot */}
           <DynamicAdSlot slotKey="article_sidebar_sticky" />
 
-          {/* 2. Trending Market Stories (With Images) */}
+          {/* 2. Trending Market Stories */}
           {globalTrending.length > 0 && (
             <div className="bg-white border border-slate-200/90 rounded-2xl p-4 space-y-3 shadow-2xs">
-              <div className="flex items-center gap-1.5 border-b border-slate-100 pb-2">
-                <Flame className="w-4 h-4 text-amber-500" />
+              <div className="border-b border-slate-100 pb-2">
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
                   Trending Market Stories
                 </h3>
@@ -486,21 +436,8 @@ export default async function ArticleDetailPage({
                   <Link
                     key={item.id}
                     href={`/${item.category_slug}/${item.slug}`}
-                    className="group flex items-center gap-3"
+                    className="group block"
                   >
-                    <div className="w-16 h-14 rounded-lg overflow-hidden bg-slate-100 shrink-0">
-                      {item.featured_image ? (
-                        <img
-                          src={item.featured_image}
-                          alt={item.image_alt || item.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-[9px] font-bold text-slate-400">
-                          NEWS
-                        </div>
-                      )}
-                    </div>
                     <div className="flex-1 min-w-0 space-y-0.5">
                       <span className="text-[9px] font-extrabold uppercase text-blue-600 block">
                         {item.category_name}
@@ -518,21 +455,18 @@ export default async function ArticleDetailPage({
           {/* 3. Finance Tools Box */}
           <div className="bg-white border border-slate-200/90 rounded-2xl p-4 space-y-3 shadow-2xs">
             <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-              <div className="flex items-center gap-1.5">
-                <Calculator className="w-4 h-4 text-emerald-600" />
-                <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                  Finance Tools
-                </h3>
-              </div>
-              <Link href="/tools" className="text-[11px] font-bold text-blue-600">
-                All Finance Tools →
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+                Finance Tools
+              </h3>
+              <Link href="/calculators" className="text-[11px] font-bold text-blue-600">
+                All Finance Tools
               </Link>
             </div>
             <div className="grid grid-cols-2 gap-2">
               {FINANCIAL_TOOLS.slice(0, 6).map((tool) => (
                 <Link
                   key={tool.slug}
-                  href={`/tools/${tool.slug}`}
+                  href={`/calculators/${tool.slug}`}
                   className="p-2.5 rounded-xl bg-slate-50 hover:bg-[#0B1C2D] hover:text-white border border-slate-200/80 text-[11px] font-bold transition"
                 >
                   {tool.shortTitle}
@@ -541,18 +475,15 @@ export default async function ArticleDetailPage({
             </div>
           </div>
 
-          {/* 4. Tech & AI News Desk (With Images) */}
+          {/* 4. Tech & AI News Desk */}
           {techNewsList.length > 0 && (
             <div className="bg-white border border-slate-200/90 rounded-2xl p-4 space-y-3 shadow-2xs">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <div className="flex items-center gap-1.5">
-                  <Cpu className="w-4 h-4 text-blue-600" />
-                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                    Tech & AI News
-                  </h3>
-                </div>
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+                  Tech &amp; AI News
+                </h3>
                 <Link href="/tech-ai-stocks" className="text-[11px] font-bold text-blue-600">
-                  More →
+                  More
                 </Link>
               </div>
 
@@ -561,15 +492,8 @@ export default async function ArticleDetailPage({
                   <Link
                     key={item.id}
                     href={`/${item.category_slug}/${item.slug}`}
-                    className="group flex items-center gap-3"
+                    className="group block"
                   >
-                    {item.featured_image && (
-                      <img
-                        src={item.featured_image}
-                        alt={item.image_alt || item.title}
-                        className="w-16 h-14 rounded-lg object-cover shrink-0 bg-slate-100"
-                      />
-                    )}
                     <h4 className="text-xs font-bold text-slate-800 group-hover:text-blue-700 line-clamp-2 leading-snug">
                       {item.title}
                     </h4>
@@ -579,18 +503,15 @@ export default async function ArticleDetailPage({
             </div>
           )}
 
-          {/* 5. Global Markets & Policy Picks (With Images) */}
+          {/* 5. Global Markets & Policy Picks */}
           {marketsPolicyList.length > 0 && (
             <div className="bg-white border border-slate-200/90 rounded-2xl p-4 space-y-3 shadow-2xs">
               <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <div className="flex items-center gap-1.5">
-                  <Wallet className="w-4 h-4 text-emerald-600" />
-                  <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                    Markets &amp; Economy Watch
-                  </h3>
-                </div>
+                <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+                  Markets &amp; Economy Watch
+                </h3>
                 <Link href="/global-markets" className="text-[11px] font-bold text-blue-600">
-                  More →
+                  More
                 </Link>
               </div>
 
@@ -599,15 +520,8 @@ export default async function ArticleDetailPage({
                   <Link
                     key={item.id}
                     href={`/${item.category_slug}/${item.slug}`}
-                    className="group flex items-center gap-3"
+                    className="group block"
                   >
-                    {item.featured_image && (
-                      <img
-                        src={item.featured_image}
-                        alt={item.image_alt || item.title}
-                        className="w-16 h-14 rounded-lg object-cover shrink-0 bg-slate-100"
-                      />
-                    )}
                     <h4 className="text-xs font-bold text-slate-800 group-hover:text-blue-700 line-clamp-2 leading-snug">
                       {item.title}
                     </h4>
@@ -620,8 +534,7 @@ export default async function ArticleDetailPage({
           {/* 6. Explore All Categories + Sticky Bottom Ad */}
           <div className="sticky top-28 space-y-4">
             <div className="bg-white border border-slate-200/90 rounded-2xl p-4 space-y-2.5 shadow-2xs">
-              <div className="flex items-center gap-1.5 border-b border-slate-100 pb-2">
-                <Layers className="w-4 h-4 text-slate-700" />
+              <div className="border-b border-slate-100 pb-2">
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
                   Explore Categories
                 </h3>
@@ -656,7 +569,7 @@ export default async function ArticleDetailPage({
               href={`/${article.category_slug}`}
               className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:underline"
             >
-              Explore {article.category_name} <ArrowRight className="w-3.5 h-3.5" />
+              Explore {article.category_name}
             </Link>
           </div>
 
@@ -667,18 +580,9 @@ export default async function ArticleDetailPage({
                 <Link
                   key={item.id}
                   href={`/${item.category_slug}/${item.slug}`}
-                  className="group bg-white border border-slate-200/90 rounded-2xl overflow-hidden hover:shadow-md hover:border-blue-300 transition flex flex-row sm:flex-col"
+                  className="group bg-white border border-slate-200/90 rounded-2xl overflow-hidden hover:shadow-md hover:border-blue-300 transition block"
                 >
-                  {item.featured_image && (
-                    <div className="w-28 sm:w-full sm:aspect-video bg-slate-100 overflow-hidden shrink-0">
-                      <img
-                        src={item.featured_image}
-                        alt={item.image_alt || item.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                      />
-                    </div>
-                  )}
-                  <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-2">
+                  <div className="p-4 flex-1 flex flex-col justify-between space-y-2 h-full">
                     <div className="space-y-1">
                       <span className="text-[10px] font-extrabold uppercase text-blue-600 block">
                         {item.category_name}

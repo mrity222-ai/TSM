@@ -4,17 +4,6 @@ import { Metadata } from 'next';
 import { dbQuery, dbQueryOne } from '@/lib/db';
 import DynamicAdSlot from '@/components/ads/DynamicAdSlot';
 import { FINANCIAL_TOOLS } from '@/lib/tools/toolsData';
-import {
-  Newspaper,
-  Calendar,
-  ArrowRight,
-  Calculator,
-  Sparkles,
-  TrendingUp,
-  Clock,
-  Flame,
-  Search,
-} from 'lucide-react';
 
 export const revalidate = 60;
 
@@ -179,13 +168,12 @@ export default async function CategoryLandingPage({
       {/* Mobile Quick Search Bar (Filters inside this category) */}
       <form action={`/${currentCategory.slug}`} method="GET" className="md:hidden">
         <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             name="q"
             defaultValue={q || ''}
-            placeholder={`Search in ${currentCategory.name}...`}
-            className="w-full pl-10 pr-4 py-2 rounded-full bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-blue-500"
+            placeholder=""
+            className="w-full px-4 py-2 rounded-full bg-white border border-slate-200 text-xs text-slate-900 focus:outline-none focus:border-blue-500"
           />
         </div>
       </form>
@@ -260,16 +248,13 @@ export default async function CategoryLandingPage({
                   <span className="text-blue-600">{currentCategory.name}</span>
                 </nav>
                 <div className="flex items-center gap-2">
-                  <span className="p-1.5 rounded-lg bg-blue-600 text-white">
-                    <Newspaper className="w-4 h-4" />
-                  </span>
                   <h1 className="text-base sm:text-xl font-extrabold text-slate-950 tracking-tight">
                     {currentCategory.name} Desk
                   </h1>
                 </div>
               </div>
               <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                <TrendingUp className="w-3 h-3" /> {articles.length} Reports
+                {articles.length} Reports
               </span>
             </div>
 
@@ -280,30 +265,15 @@ export default async function CategoryLandingPage({
             )}
 
             <div className="grid lg:grid-cols-12 gap-5 items-start">
-              {/* LEFT 8 COLUMNS: Big 16:9 Image + Bold Headline Below */}
+              {/* LEFT 8 COLUMNS: Bold Headline + Category + Description */}
               {heroArticle && (
                 <Link
                   href={getArticleHref(heroArticle)}
                   className="lg:col-span-8 group block space-y-3 lg:pr-5 lg:border-r lg:border-slate-200"
                 >
-                  <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-slate-100">
-                    {heroArticle.featured_image ? (
-                      <img
-                        src={heroArticle.featured_image}
-                        alt={heroArticle.image_alt || heroArticle.title}
-                        className="w-full h-full object-cover group-hover:scale-103 transition duration-500"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-xs font-bold text-slate-400">
-                        THE STOCK TIMES
-                      </div>
-                    )}
-
-                    {/* Top-Left Brand / Category Tag */}
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B1C2D]/90 backdrop-blur-xs text-white text-[10px] font-extrabold uppercase tracking-wider">
-                      {currentCategory.name}
-                    </span>
-                  </div>
+                  <span className="inline-block px-2.5 py-1 rounded bg-[#0B1C2D] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                    {currentCategory.name}
+                  </span>
 
                   <div className="space-y-1.5">
                     <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-950 group-hover:text-blue-700 transition leading-snug line-clamp-2">
@@ -318,36 +288,20 @@ export default async function CategoryLandingPage({
                 </Link>
               )}
 
-              {/* RIGHT 4 COLUMNS: 2 Stacked Cards (Top Thumbnail + 3-Line Headline Below) */}
+              {/* RIGHT 4 COLUMNS: 2 Stacked Cards */}
               <div className="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4">
                 {sideTrending.slice(0, 2).map((item) => (
                   <Link
                     key={item.id}
                     href={getArticleHref(item)}
-                    className="group block space-y-2 pb-3 lg:last:pb-0 lg:border-b lg:last:border-b-0 border-slate-100"
+                    className="group block space-y-1 pb-3 lg:last:pb-0 lg:border-b lg:last:border-b-0 border-slate-100"
                   >
-                    <div className="aspect-[16/9] w-full rounded-lg overflow-hidden bg-slate-100">
-                      {item.featured_image ? (
-                        <img
-                          src={item.featured_image}
-                          alt={item.image_alt || item.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-[10px] font-bold text-slate-400">
-                          NEWS
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="space-y-1">
-                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block truncate">
-                        {item.category_name || currentCategory.name}
-                      </span>
-                      <h3 className="text-xs sm:text-[14px] font-semibold text-slate-900 group-hover:text-blue-700 transition leading-snug line-clamp-3">
-                        {item.title}
-                      </h3>
-                    </div>
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block truncate">
+                      {item.category_name || currentCategory.name}
+                    </span>
+                    <h3 className="text-xs sm:text-[14px] font-semibold text-slate-900 group-hover:text-blue-700 transition leading-snug line-clamp-3">
+                      {item.title}
+                    </h3>
                   </Link>
                 ))}
               </div>
@@ -361,14 +315,11 @@ export default async function CategoryLandingPage({
           {quickBriefs.length > 0 && (
             <section className="bg-[#0B1C2D] text-white rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-amber-400" />
-                  <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider">
-                    60-Second {currentCategory.name} Snapshots
-                  </h2>
-                </div>
+                <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-wider">
+                  60-Second {currentCategory.name} Snapshots
+                </h2>
                 <span className="text-[10px] text-emerald-400 font-bold md:hidden">
-                  Swipe →
+                  Swipe
                 </span>
               </div>
 
@@ -388,7 +339,7 @@ export default async function CategoryLandingPage({
                       </h3>
                     </div>
                     <span className="text-[11px] font-bold text-emerald-400 inline-flex items-center gap-1">
-                      Quick Read <ArrowRight className="w-3 h-3" />
+                      Quick Read
                     </span>
                   </Link>
                 ))}
@@ -399,21 +350,16 @@ export default async function CategoryLandingPage({
           {/* SECTION 3: INTERACTIVE FINANCIAL TOOLS & CALCULATORS */}
           <section className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-3 shadow-2xs">
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  <Calculator className="w-4 h-4" />
-                </span>
-                <div>
-                  <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
-                    Finance Tools & Wealth Calculators
-                  </h2>
-                  <p className="hidden sm:block text-[11px] text-slate-500">
-                    Plan SIP investments, stock averaging, loan EMIs & retirement goals
-                  </p>
-                </div>
+              <div>
+                <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
+                  Finance Tools &amp; Wealth Calculators
+                </h2>
+                <p className="hidden sm:block text-[11px] text-slate-500">
+                  Plan SIP investments, stock averaging, loan EMIs &amp; retirement goals
+                </p>
               </div>
-              <Link href="/tools" className="text-xs font-bold text-blue-600 hover:underline">
-                View All Finance Tools →
+              <Link href="/calculators" className="text-xs font-bold text-blue-600 hover:underline">
+                View All Finance Tools
               </Link>
             </div>
 
@@ -455,25 +401,16 @@ export default async function CategoryLandingPage({
                       <Link
                         key={article.id}
                         href={getArticleHref(article)}
-                        className="group bg-white border border-slate-200/90 rounded-xl overflow-hidden hover:shadow-sm hover:border-blue-300 transition flex flex-row sm:flex-col"
+                        className="group bg-white border border-slate-200/90 rounded-xl overflow-hidden hover:shadow-sm hover:border-blue-300 transition block"
                       >
-                        {article.featured_image && (
-                          <div className="w-28 sm:w-full sm:aspect-video bg-slate-100 overflow-hidden shrink-0">
-                            <img
-                              src={article.featured_image}
-                              alt={article.image_alt || article.title}
-                              className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                            />
-                          </div>
-                        )}
-                        <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-2">
+                        <div className="p-4 flex-1 flex flex-col justify-between space-y-2 h-full">
                           <div className="space-y-1">
                             <div className="flex items-center justify-between text-[10px] font-extrabold uppercase">
                               <span className="text-blue-600 truncate">
                                 {currentCategory.name}
                               </span>
-                              <span className="hidden sm:inline-flex items-center gap-1 text-slate-400">
-                                <Clock className="w-3 h-3" /> 4 min
+                              <span className="hidden sm:inline text-slate-400">
+                                4 min
                               </span>
                             </div>
                             <h3 className="text-sm sm:text-base font-serif font-bold text-slate-900 group-hover:text-blue-700 transition line-clamp-2">
@@ -482,7 +419,7 @@ export default async function CategoryLandingPage({
                           </div>
                           <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1.5 border-t border-slate-100">
                             <span className="truncate max-w-[120px]">{article.author_name}</span>
-                            <span className="font-bold text-blue-600">Read →</span>
+                            <span className="font-bold text-blue-600">Read</span>
                           </div>
                         </div>
                       </Link>
@@ -498,18 +435,9 @@ export default async function CategoryLandingPage({
                         <Link
                           key={article.id}
                           href={getArticleHref(article)}
-                          className="group bg-white border border-slate-200/90 rounded-xl overflow-hidden hover:shadow-sm hover:border-blue-300 transition flex flex-row sm:flex-col"
+                          className="group bg-white border border-slate-200/90 rounded-xl overflow-hidden hover:shadow-sm hover:border-blue-300 transition block"
                         >
-                          {article.featured_image && (
-                            <div className="w-28 sm:w-full sm:aspect-video bg-slate-100 overflow-hidden shrink-0">
-                              <img
-                                src={article.featured_image}
-                                alt={article.image_alt || article.title}
-                                className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                              />
-                            </div>
-                          )}
-                          <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-2">
+                          <div className="p-4 flex-1 flex flex-col justify-between space-y-2 h-full">
                             <div className="space-y-1">
                               <span className="text-[10px] font-extrabold uppercase text-blue-600 block truncate">
                                 {currentCategory.name}
@@ -520,7 +448,7 @@ export default async function CategoryLandingPage({
                             </div>
                             <div className="flex items-center justify-between text-[10px] text-slate-400 pt-1.5 border-t border-slate-100">
                               <span className="truncate max-w-[120px]">{article.author_name}</span>
-                              <span className="font-bold text-blue-600">Read →</span>
+                              <span className="font-bold text-blue-600">Read</span>
                             </div>
                           </div>
                         </Link>

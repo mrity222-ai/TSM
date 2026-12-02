@@ -5,7 +5,6 @@ import { dbQuery } from '@/lib/db';
 import { FINANCIAL_TOOLS } from '@/lib/tools/toolsData';
 import CalculatorEngine from '@/components/tools/CalculatorEngine';
 import DynamicAdSlot from '@/components/ads/DynamicAdSlot';
-import { Coins, Flame, ArrowRight, Calculator, AlertCircle } from 'lucide-react';
 
 export const revalidate = 60;
 
@@ -151,9 +150,8 @@ export default async function SingleCalculatorPage({
           {/* Interactive Calculator Engine */}
           <div className="space-y-3">
             <CalculatorEngine slug={tool.slug} />
-            <p className="flex items-start gap-2 rounded-xl bg-amber-50/80 border border-amber-200/80 px-4 py-2.5 text-[11px] sm:text-xs text-amber-950 leading-relaxed">
-              <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-              <span>{tool.disclaimer}</span>
+            <p className="rounded-xl bg-amber-50/80 border border-amber-200/80 px-4 py-2.5 text-[11px] sm:text-xs text-amber-950 leading-relaxed">
+              {tool.disclaimer}
             </p>
           </div>
 
@@ -263,8 +261,7 @@ export default async function SingleCalculatorPage({
           {/* RELATED CALCULATORS BLOCK UNDER FAQ */}
           {relatedTools.length > 0 && (
             <section className="bg-white border border-slate-200/80 rounded-2xl p-6 sm:p-7 space-y-4 shadow-2xs">
-              <div className="flex items-center gap-2">
-                <Calculator className="w-4 h-4 text-emerald-600" />
+              <div>
                 <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
                   Related calculators
                 </h2>
@@ -284,7 +281,6 @@ export default async function SingleCalculatorPage({
                         {rel.shortTitle}
                       </span>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition shrink-0" />
                   </Link>
                 ))}
               </div>
@@ -297,7 +293,7 @@ export default async function SingleCalculatorPage({
                     href="/ipo"
                     className="inline-flex items-center gap-1 font-bold text-blue-600 hover:underline shrink-0"
                   >
-                    View IPO News <ArrowRight className="w-3.5 h-3.5" />
+                    View IPO News
                   </Link>
                 </div>
               )}
@@ -312,9 +308,6 @@ export default async function SingleCalculatorPage({
 
           {/* Invest CTA Box */}
           <div className="bg-white border border-slate-200 rounded-2xl p-5 text-center space-y-3 shadow-2xs">
-            <div className="w-11 h-11 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
-              <Coins className="w-5 h-5" />
-            </div>
             <h3 className="text-base font-bold text-slate-900">Invest in Mutual Funds</h3>
             <p className="text-xs text-slate-500">
               Start building long-term wealth with zero-commission direct SIPs
@@ -352,8 +345,7 @@ export default async function SingleCalculatorPage({
           {/* Trending Market Stories in Sidebar */}
           {trendingArticles.length > 0 && (
             <div className="sticky top-20 bg-white border border-slate-200 rounded-2xl p-4 space-y-3 shadow-2xs">
-              <div className="flex items-center gap-1.5 border-b border-slate-100 pb-2">
-                <Flame className="w-4 h-4 text-amber-500" />
+              <div className="border-b border-slate-100 pb-2">
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
                   Trending Market News
                 </h3>
@@ -392,7 +384,7 @@ export default async function SingleCalculatorPage({
               Latest Market Coverage
             </h2>
             <Link href="/" className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:underline">
-              All News <ArrowRight className="w-3.5 h-3.5" />
+              All News
             </Link>
           </div>
           <div className="grid sm:grid-cols-3 gap-4">

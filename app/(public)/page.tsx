@@ -7,17 +7,6 @@ import { FINANCIAL_TOOLS } from '@/lib/tools/toolsData';
 import AnimatedCard from '@/components/ui/AnimatedCard';
 import FloatingBadge from '@/components/ui/FloatingBadge';
 import { MotionCard } from '@/components/ui/MotionButtons';
-import {
-  Newspaper,
-  Calendar,
-  ArrowRight,
-  Calculator,
-  Sparkles,
-  TrendingUp,
-  Clock,
-  Flame,
-  Search,
-} from 'lucide-react';
 
 export const revalidate = 60;
 
@@ -127,22 +116,19 @@ export default async function HomePage({
             <section className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3.5">
               <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="p-1.5 rounded-lg bg-blue-600 text-white">
-                    <Newspaper className="w-4 h-4" />
-                  </span>
                   <h1 className="text-base sm:text-xl font-extrabold text-slate-950 tracking-tight">
-                    Today Trending 🔥
+                    Today Trending
                   </h1>
                 </div>
                 <FloatingBadge>
                   <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                    <TrendingUp className="w-3.5 h-3.5" /> Top Stories
+                    Top Stories
                   </span>
                 </FloatingBadge>
               </div>
 
               <div className="grid lg:grid-cols-12 gap-5 items-start">
-                {/* LEFT 8 COLUMNS: Big 16:9 Image + Bold Headline Below */}
+                {/* LEFT 8 COLUMNS: Bold Headline + Category + Description */}
                 {heroArticle && (
                   <Link
                     href={getArticleHref(heroArticle)}
@@ -152,26 +138,9 @@ export default async function HomePage({
                         : 'lg:col-span-12 group block space-y-3'
                     }`}
                   >
-                    <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-slate-100">
-                      {heroArticle.featured_image ? (
-                        <img
-                          src={heroArticle.featured_image}
-                          alt={heroArticle.image_alt || heroArticle.title}
-                          className="w-full h-full object-cover group-hover:scale-103 transition duration-500"
-                          fetchPriority="high"
-                          decoding="async"
-                        />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-xs font-bold text-slate-400">
-                          THE STOCK TIMES
-                        </div>
-                      )}
-
-                      {/* Top-Left Brand / Category Tag */}
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B1C2D]/90 backdrop-blur-xs text-white text-[10px] font-extrabold uppercase tracking-wider">
-                        {heroArticle.categories?.name || 'MARKETS'}
-                      </span>
-                    </div>
+                    <span className="inline-block px-2.5 py-1 rounded bg-[#0B1C2D] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                      {heroArticle.categories?.name || 'MARKETS'}
+                    </span>
 
                     <div className="space-y-2">
                       <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-950 group-hover:text-blue-700 transition leading-snug">
@@ -186,31 +155,18 @@ export default async function HomePage({
                   </Link>
                 )}
 
-                {/* RIGHT 4 COLUMNS: 2 Stacked Cards (Top Thumbnail + 3-Line Headline Below) */}
+                {/* RIGHT 4 COLUMNS: 2 Stacked Cards */}
                 {sideTrending.length > 0 && (
                   <div className="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4">
                     {sideTrending.slice(0, 2).map((item) => (
                       <Link
                         key={item.id}
                         href={getArticleHref(item)}
-                        className="group block space-y-2 pb-3 lg:last:pb-0 lg:border-b lg:last:border-b-0 border-slate-100"
+                        className="group block space-y-1.5 pb-3 lg:last:pb-0 lg:border-b lg:last:border-b-0 border-slate-100"
                       >
-                        <div className="aspect-[16/9] w-full rounded-lg overflow-hidden bg-slate-100">
-                          {item.featured_image ? (
-                            <img
-                              src={item.featured_image}
-                              alt={item.image_alt || item.title}
-                              className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center text-[10px] font-bold text-slate-400">
-                              NEWS
-                            </div>
-                          )}
-                        </div>
-
+                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block">
+                          {item.categories?.name || 'MARKETS'}
+                        </span>
                         <h3 className="text-xs sm:text-[14px] font-semibold text-slate-900 group-hover:text-blue-700 transition leading-snug line-clamp-3">
                           {item.title}
                         </h3>
@@ -231,13 +187,12 @@ export default async function HomePage({
               <section className="bg-[#0B1C2D] text-white rounded-2xl p-4 sm:p-7 space-y-4 shadow-md">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Flame className="w-4 h-4 text-amber-400" />
                     <h2 className="text-xs sm:text-base font-extrabold uppercase tracking-wider">
                       60-Second Market Snapshots
                     </h2>
                   </div>
                   <span className="text-[10px] text-emerald-400 font-bold md:hidden">
-                    Swipe →
+                    Swipe
                   </span>
                 </div>
 
@@ -262,7 +217,7 @@ export default async function HomePage({
                         )}
                       </div>
                       <span className="text-xs font-bold text-emerald-400 pt-1 inline-flex items-center gap-1">
-                        Quick Read <ArrowRight className="w-3.5 h-3.5" />
+                        Quick Read
                       </span>
                     </Link>
                   ))}
@@ -275,21 +230,16 @@ export default async function HomePage({
           <AnimatedCard delay={0.15}>
             <section className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 space-y-4 shadow-2xs">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    <Calculator className="w-4 h-4" />
-                  </span>
-                  <div>
-                    <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
-                      Wealth Management Tools & Calculators
-                    </h2>
-                    <p className="hidden sm:block text-[11px] text-slate-500">
-                      Plan SIP investments, stock averaging, loan EMIs & retirement goals
-                    </p>
-                  </div>
+                <div>
+                  <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
+                    Wealth Management Tools &amp; Calculators
+                  </h2>
+                  <p className="hidden sm:block text-[11px] text-slate-500">
+                    Plan SIP investments, stock averaging, loan EMIs &amp; retirement goals
+                  </p>
                 </div>
                 <Link href="/calculators" className="text-xs font-bold text-blue-600 hover:underline">
-                  View All Wealth Tools →
+                  View All Wealth Tools
                 </Link>
               </div>
 
@@ -323,23 +273,18 @@ export default async function HomePage({
                   <section className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3.5">
                     {/* Category Header */}
                     <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
-                      <div className="flex items-center gap-2">
-                        <span className="p-1.5 rounded-lg bg-[#0B1C2D] text-white">
-                          <Newspaper className="w-4 h-4" />
-                        </span>
-                        <h2 className="text-base sm:text-xl font-extrabold text-slate-950 tracking-tight">
-                          {block.category.name}
-                        </h2>
-                      </div>
+                      <h2 className="text-base sm:text-xl font-extrabold text-slate-950 tracking-tight">
+                        {block.category.name}
+                      </h2>
                       <Link
                         href={`/${block.category.slug}`}
                         className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-800 transition"
                       >
-                        Explore {block.category.name} →
+                        Explore {block.category.name}
                       </Link>
                     </div>
 
-                    {/* 8:4 Asymmetric Grid (Identical to Today Trending) */}
+                    {/* 8:4 Asymmetric Grid */}
                     <div className="grid lg:grid-cols-12 gap-5 items-start">
                       {/* Left 8 Cols (or full width if no side cards): Lead Story */}
                       <Link
@@ -350,24 +295,9 @@ export default async function HomePage({
                             : 'lg:col-span-12'
                         } group block space-y-3`}
                       >
-                        <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-slate-100">
-                          {block.lead.featured_image ? (
-                            <img
-                              src={block.lead.featured_image}
-                              alt={block.lead.image_alt || block.lead.title}
-                              className="w-full h-full object-cover group-hover:scale-103 transition duration-500"
-                              loading="lazy"
-                              decoding="async"
-                            />
-                          ) : (
-                            <div className="w-full h-full flex items-center justify-center text-xs font-bold text-slate-400">
-                              THE STOCK TIMES
-                            </div>
-                          )}
-                          <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#0B1C2D]/90 backdrop-blur-xs text-white text-[10px] font-extrabold uppercase tracking-wider">
-                            {block.lead.categories?.name || block.category.name}
-                          </span>
-                        </div>
+                        <span className="inline-block px-2.5 py-1 rounded bg-[#0B1C2D] text-white text-[10px] font-extrabold uppercase tracking-wider">
+                          {block.lead.categories?.name || block.category.name}
+                        </span>
 
                         <div className="space-y-1.5">
                           <h3 className="text-xl sm:text-2xl lg:text-[24px] font-bold text-slate-950 group-hover:text-blue-700 transition leading-snug">
@@ -388,32 +318,14 @@ export default async function HomePage({
                           <Link
                             key={item.id}
                             href={getArticleHref(item)}
-                            className="group block space-y-2 pb-3 lg:last:pb-0 lg:border-b lg:last:border-b-0 border-slate-100"
+                            className="group block space-y-1 pb-3 lg:last:pb-0 lg:border-b lg:last:border-b-0 border-slate-100"
                           >
-                            <div className="aspect-[16/9] w-full rounded-lg overflow-hidden bg-slate-100">
-                              {item.featured_image ? (
-                                <img
-                                  src={item.featured_image}
-                                  alt={item.image_alt || item.title}
-                                  className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                                  loading="lazy"
-                                  decoding="async"
-                                />
-                              ) : (
-                                <div className="w-full h-full flex items-center justify-center text-[10px] font-bold text-slate-400">
-                                  NEWS
-                                </div>
-                              )}
-                            </div>
-
-                            <div className="space-y-1">
-                              <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block truncate">
-                                {item.categories?.name || 'MARKETS'}
-                              </span>
-                              <h4 className="text-xs sm:text-[14px] font-semibold text-slate-900 group-hover:text-blue-700 transition leading-snug line-clamp-3">
-                                {item.title}
-                              </h4>
-                            </div>
+                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block truncate">
+                              {item.categories?.name || 'MARKETS'}
+                            </span>
+                            <h4 className="text-xs sm:text-[14px] font-semibold text-slate-900 group-hover:text-blue-700 transition leading-snug line-clamp-3">
+                              {item.title}
+                            </h4>
                           </Link>
                         ))}
                         </div>
@@ -437,14 +349,9 @@ export default async function HomePage({
             <section className="grid lg:grid-cols-12 gap-6 items-start">
               <div className="lg:col-span-8 bg-white border border-slate-200/90 rounded-2xl p-5 space-y-4 shadow-2xs">
                 <div className="flex items-center justify-between border-b border-slate-200 pb-2.5">
-                  <div className="flex items-center gap-2">
-                    <span className="p-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      <TrendingUp className="w-4 h-4" />
-                    </span>
-                    <h2 className="text-base sm:text-xl font-extrabold text-slate-900">
-                      Market Pulse &amp; Most Read Stories
-                    </h2>
-                  </div>
+                  <h2 className="text-base sm:text-xl font-extrabold text-slate-900">
+                    Market Pulse &amp; Most Read Stories
+                  </h2>
                   <span className="text-[11px] font-bold text-slate-400">
                     Real-Time Reader Interest
                   </span>

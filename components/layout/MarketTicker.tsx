@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Activity } from 'lucide-react';
 
 export default function MarketTicker() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -36,7 +35,6 @@ export default function MarketTicker() {
     <div className="w-full h-10 bg-[#081523] border-b border-slate-800 text-white overflow-hidden">
       <div className="max-w-7xl mx-auto h-full px-3 sm:px-6 flex items-center gap-3">
         <div className="hidden sm:flex items-center gap-1.5 shrink-0 text-xs font-extrabold uppercase tracking-wider text-emerald-400 pr-2 border-r border-slate-800">
-          <Activity className="w-3.5 h-3.5" />
           <span>MARKET INDICES</span>
         </div>
         <div className="flex-1 min-w-0 h-10 flex items-center overflow-hidden" ref={containerRef} />

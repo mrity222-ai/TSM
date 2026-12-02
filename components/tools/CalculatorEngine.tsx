@@ -1,17 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  ArrowRight,
-  TrendingUp,
-  Award,
-  CheckCircle,
-  AlertCircle,
-  Sparkles,
-  Zap,
-  ShieldCheck,
-  Scale,
-} from 'lucide-react';
 
 export default function CalculatorEngine({ slug }: { slug: string }) {
   const [currency, setCurrency] = useState<'₹' | '$'>('₹');
@@ -321,57 +310,22 @@ export default function CalculatorEngine({ slug }: { slug: string }) {
 
               {/* Right Output: Results + SVG Donut Chart */}
               <div className="lg:col-span-5 bg-slate-50 border border-slate-200/90 rounded-2xl p-5 sm:p-6 space-y-6">
-                {/* SVG Visual Donut Chart */}
-                <div className="flex items-center justify-center gap-6">
-                  <div className="relative w-36 h-36 shrink-0">
-                    <svg viewBox="0 0 150 150" className="w-full h-full -rotate-90">
-                      {/* Background / Invested Circle */}
-                      <circle
-                        cx="75"
-                        cy="75"
-                        r="62"
-                        fill="transparent"
-                        stroke="#0B1C2D"
-                        strokeWidth="18"
-                      />
-                      {/* Estimated Returns Arc */}
-                      <circle
-                        cx="75"
-                        cy="75"
-                        r="62"
-                        fill="transparent"
-                        stroke="#10B981"
-                        strokeWidth="18"
-                        strokeDasharray={`${returnsStroke} ${circumference}`}
-                        strokeLinecap="round"
-                        className="transition-all duration-500 ease-out"
-                      />
-                    </svg>
-                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                        Returns
-                      </span>
-                      <span className="text-sm font-extrabold text-emerald-600">
-                        {Math.round(returnsPct)}%
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Chart Legend */}
-                  <div className="space-y-3 text-xs">
-                    <div className="flex items-center gap-2">
-                      <span className="w-3.5 h-3.5 rounded-full bg-[#0B1C2D] shrink-0" />
-                      <div>
-                        <p className="text-[10px] text-slate-500 font-bold uppercase">Invested</p>
-                        <p className="font-extrabold text-slate-800">{Math.round(investedPct)}%</p>
+                {/* Percentage Breakdown */}
+                <div className="flex items-center justify-center gap-6 py-2">
+                  <div className="space-y-3 text-xs w-full">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="w-3.5 h-3.5 rounded-full bg-[#0B1C2D] shrink-0" />
+                        <p className="text-[11px] text-slate-600 font-bold uppercase">Invested</p>
                       </div>
+                      <p className="font-extrabold text-slate-900">{Math.round(investedPct)}%</p>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span className="w-3.5 h-3.5 rounded-full bg-emerald-500 shrink-0" />
-                      <div>
-                        <p className="text-[10px] text-slate-500 font-bold uppercase">Est. Returns</p>
-                        <p className="font-extrabold text-emerald-600">{Math.round(returnsPct)}%</p>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span className="w-3.5 h-3.5 rounded-full bg-emerald-500 shrink-0" />
+                        <p className="text-[11px] text-slate-600 font-bold uppercase">Est. Returns</p>
                       </div>
+                      <p className="font-extrabold text-emerald-600">{Math.round(returnsPct)}%</p>
                     </div>
                   </div>
                 </div>
@@ -404,7 +358,6 @@ export default function CalculatorEngine({ slug }: { slug: string }) {
                   className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-sm"
                 >
                   <span>INVEST NOW (Zero Commission Direct MFs)</span>
-                  <ArrowRight className="w-4 h-4" />
                 </a>
               </div>
             </div>
@@ -842,7 +795,6 @@ export default function CalculatorEngine({ slug }: { slug: string }) {
             {/* Verdict Highlight */}
             <div className="p-4 rounded-xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200/80 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <Sparkles className="w-5 h-5 text-blue-600 shrink-0" />
                 <div>
                   <p className="text-xs font-extrabold text-blue-900 uppercase">Comparison Verdict (Post-Tax)</p>
                   <p className="text-xs text-blue-800">
@@ -926,7 +878,6 @@ export default function CalculatorEngine({ slug }: { slug: string }) {
             {/* Savings Callout Banner */}
             <div className="p-4 rounded-xl bg-emerald-500 text-white flex items-center justify-between shadow-xs">
               <div className="flex items-center gap-3">
-                <Award className="w-6 h-6 text-emerald-100 shrink-0" />
                 <div>
                   <p className="text-xs font-extrabold uppercase">Direct Plan Fee Advantage</p>
                   <p className="text-sm font-bold">

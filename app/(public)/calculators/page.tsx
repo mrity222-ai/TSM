@@ -3,13 +3,6 @@ import { Metadata } from 'next';
 import { dbQuery } from '@/lib/db';
 import DynamicAdSlot from '@/components/ads/DynamicAdSlot';
 import { FINANCIAL_TOOLS, CALCULATOR_DISCLAIMER } from '@/lib/tools/toolsData';
-import {
-  Calculator,
-  ArrowRight,
-  Flame,
-  Sparkles,
-  AlertCircle,
-} from 'lucide-react';
 
 export const revalidate = 60;
 
@@ -85,7 +78,7 @@ export default async function CalculatorsDirectoryPage() {
       <section className="bg-[#0B1C2D] text-white rounded-2xl p-5 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-sm">
         <div className="space-y-2 max-w-2xl">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-emerald-400 text-slate-950 text-[10px] font-extrabold uppercase">
-            <Sparkles className="w-3 h-3" /> Wealth &amp; Investment Suite
+            Wealth &amp; Investment Suite
           </span>
           <h1 className="text-2xl sm:text-3xl font-serif font-bold">
             Wealth Management Tools &amp; Financial Calculators
@@ -98,7 +91,7 @@ export default async function CalculatorsDirectoryPage() {
           href="/calculators/sip-calculator"
           className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider transition"
         >
-          Launch SIP Calculator <ArrowRight className="w-4 h-4" />
+          Launch SIP Calculator
         </Link>
       </section>
 
@@ -110,7 +103,6 @@ export default async function CalculatorsDirectoryPage() {
         <div className="lg:col-span-8 space-y-5">
           <div className="flex items-center justify-between border-b border-slate-200 pb-2">
             <div className="flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-emerald-600" />
               <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
                 All Wealth Management Tools ({FINANCIAL_TOOLS.length})
               </h2>
@@ -138,7 +130,7 @@ export default async function CalculatorsDirectoryPage() {
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-600">
-                  Calculate Now <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
+                  Calculate Now
                 </span>
               </Link>
             ))}
@@ -168,7 +160,7 @@ export default async function CalculatorsDirectoryPage() {
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-600">
-                    Calculate Now <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition" />
+                    Calculate Now
                   </span>
                 </Link>
               ))}
@@ -189,9 +181,8 @@ export default async function CalculatorsDirectoryPage() {
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               For active stock market participants and IPO investors in India, this hub also brings together practical trading tools—including a Stock Average Calculator, Brokerage &amp; Net Profit Calculator with STT and GST breakdowns, Graham Intrinsic Value Peer Comparison, and an IPO Allotment Probability Estimator. Fixed-income savers and retirees can compare Bank FDs against mutual funds or map out steady monthly retirement cashflows using the SWP and Retirement Corpus calculators.
             </p>
-            <p className="flex items-start gap-2 rounded-xl bg-amber-50/80 border border-amber-200/80 px-4 py-2.5 text-xs sm:text-sm text-amber-950 leading-relaxed">
-              <AlertCircle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-              <span>{CALCULATOR_DISCLAIMER}</span>
+            <p className="rounded-xl bg-amber-50/80 border border-amber-200/80 px-4 py-2.5 text-xs sm:text-sm text-amber-950 leading-relaxed">
+              {CALCULATOR_DISCLAIMER}
             </p>
           </section>
 
@@ -224,7 +215,6 @@ export default async function CalculatorsDirectoryPage() {
             {trendingArticles.length > 0 && (
               <div className="bg-white border border-slate-200/90 rounded-2xl p-4 space-y-3 shadow-2xs">
                 <div className="flex items-center gap-1.5 border-b border-slate-100 pb-2">
-                  <Flame className="w-4 h-4 text-amber-500" />
                   <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
                     Trending Market Stories
                   </h3>

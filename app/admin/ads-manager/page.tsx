@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Save, Power, Trash2, PlusCircle, Upload, Plus } from 'lucide-react';
 
 interface UpgradedAdSlot {
   id: string;
@@ -218,7 +217,7 @@ export default function AdsManagerPage() {
             required
             value={newLabel}
             onChange={(e) => setNewLabel(e.target.value)}
-            placeholder="Name (e.g. Article Mid Ad)"
+            placeholder=""
             className="px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-slate-900"
           />
           <input
@@ -226,7 +225,7 @@ export default function AdsManagerPage() {
             required
             value={newKey}
             onChange={(e) => setNewKey(e.target.value)}
-            placeholder="Key (e.g. in_article_para_2)"
+            placeholder=""
             className="px-3.5 py-2 rounded-xl border border-slate-300 text-sm text-slate-900"
           />
           <select
@@ -250,7 +249,7 @@ export default function AdsManagerPage() {
             type="submit"
             className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-blue-600 text-white text-sm font-bold transition"
           >
-            <PlusCircle className="w-4 h-4" /> Create
+            Create
           </button>
         </div>
       </form>
@@ -281,7 +280,6 @@ export default function AdsManagerPage() {
                     slot.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-500'
                   }`}
                 >
-                  <Power className="w-3.5 h-3.5" />
                   {slot.is_active ? 'ACTIVE' : 'OFF'}
                 </button>
 
@@ -291,17 +289,16 @@ export default function AdsManagerPage() {
                   disabled={savingId === slot.id}
                   className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shadow-sm"
                 >
-                  <Save className="w-3.5 h-3.5" />
                   {savingId === slot.id ? 'Saving...' : 'Save Changes'}
                 </button>
 
                 <button
                   type="button"
                   onClick={() => handleDelete(slot.id)}
-                  className="p-2 rounded-xl text-red-500 hover:bg-red-50 transition"
+                  className="px-2.5 py-1.5 rounded-xl text-xs font-bold text-red-500 hover:bg-red-50 transition"
                   title="Delete Slot"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  Delete
                 </button>
               </div>
             </div>
@@ -346,7 +343,7 @@ export default function AdsManagerPage() {
                   rows={4}
                   value={slot.code_or_title || ''}
                   onChange={(e) => updateField(slot.id, 'code_or_title', e.target.value)}
-                  placeholder='<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-..." data-ad-slot="..."></ins>'
+                  placeholder=""
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-xs text-slate-900"
                 />
               </div>
@@ -361,7 +358,7 @@ export default function AdsManagerPage() {
                       type="text"
                       value={slot.code_or_title || ''}
                       onChange={(e) => updateField(slot.id, 'code_or_title', e.target.value)}
-                      placeholder="e.g. Trade Stocks & Options with Zero Brokerage"
+                      placeholder=""
                       className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
                     />
                   </div>
@@ -374,7 +371,7 @@ export default function AdsManagerPage() {
                       type="text"
                       value={slot.description || ''}
                       onChange={(e) => updateField(slot.id, 'description', e.target.value)}
-                      placeholder="e.g. Trusted by 2M+ active equity traders"
+                      placeholder=""
                       className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
                     />
                   </div>
@@ -391,7 +388,7 @@ export default function AdsManagerPage() {
                       onClick={() => addBullet(slot.id)}
                       className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:underline"
                     >
-                      <Plus className="w-3.5 h-3.5" /> Add Bullet
+                      + Add Bullet
                     </button>
                   </div>
                   <div className="grid md:grid-cols-2 gap-2">
@@ -401,7 +398,7 @@ export default function AdsManagerPage() {
                           type="text"
                           value={bp}
                           onChange={(e) => handleBulletChange(slot.id, bIdx, e.target.value)}
-                          placeholder={`Bullet ${bIdx + 1} (e.g. Free TradingView Charts)`}
+                          placeholder=""
                           className="w-full px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-900"
                         />
                         <button
@@ -428,11 +425,10 @@ export default function AdsManagerPage() {
                         type="text"
                         value={slot.image_url || ''}
                         onChange={(e) => updateField(slot.id, 'image_url', e.target.value)}
-                        placeholder="https://..."
+                        placeholder=""
                         className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs text-slate-900"
                       />
                       <label className="shrink-0 cursor-pointer flex items-center gap-1 px-3 py-2 bg-slate-900 hover:bg-blue-600 text-white rounded-xl text-xs font-bold transition">
-                        <Upload className="w-3.5 h-3.5" />
                         {uploadingId === slot.id ? '...' : 'Upload'}
                         <input
                           type="file"
@@ -454,7 +450,7 @@ export default function AdsManagerPage() {
                       type="text"
                       value={slot.target_url || ''}
                       onChange={(e) => updateField(slot.id, 'target_url', e.target.value)}
-                      placeholder="https://your-affiliate-link.com"
+                      placeholder=""
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
                     />
                   </div>
@@ -467,7 +463,7 @@ export default function AdsManagerPage() {
                       type="text"
                       value={slot.cta_text || ''}
                       onChange={(e) => updateField(slot.id, 'cta_text', e.target.value)}
-                      placeholder="Open Free Account"
+                      placeholder=""
                       className="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm text-slate-900"
                     />
                   </div>

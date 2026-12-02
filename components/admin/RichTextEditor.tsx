@@ -1,23 +1,6 @@
 'use client';
 
 import { useRef, useState, useEffect } from 'react';
-import {
-  Bold,
-  Italic,
-  Underline,
-  Link as LinkIcon,
-  Unlink,
-  ImagePlus,
-  List,
-  ListOrdered,
-  Table,
-  Code2,
-  Eye,
-  Quote,
-  Plus,
-  Minus,
-  Type,
-} from 'lucide-react';
 
 interface RichTextEditorProps {
   value: string;
@@ -385,7 +368,7 @@ export default function RichTextEditor({ value, onChange }: RichTextEditorProps)
 
             {/* Font Size Selector (6px to 30px like MS Word) */}
             <div className="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2 py-0.5">
-              <Type className="w-3.5 h-3.5 text-slate-400" />
+              <span className="text-[11px] font-bold text-slate-500">Size:</span>
               <select
                 disabled={mode !== 'visual'}
                 onChange={(e) => handleFontSize(e.target.value)}
@@ -408,28 +391,28 @@ export default function RichTextEditor({ value, onChange }: RichTextEditorProps)
               type="button"
               disabled={mode !== 'visual'}
               onClick={() => exec('bold')}
-              className="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-700 disabled:opacity-40 transition font-bold"
+              className="px-2 py-1 rounded-lg hover:bg-slate-200/70 text-slate-700 disabled:opacity-40 transition text-xs font-extrabold"
               title="Bold (Ctrl+B)"
             >
-              <Bold className="w-4 h-4" />
+              B
             </button>
             <button
               type="button"
               disabled={mode !== 'visual'}
               onClick={() => exec('italic')}
-              className="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-700 disabled:opacity-40 transition"
+              className="px-2 py-1 rounded-lg hover:bg-slate-200/70 text-slate-700 disabled:opacity-40 transition text-xs italic font-bold"
               title="Italic (Ctrl+I)"
             >
-              <Italic className="w-4 h-4" />
+              I
             </button>
             <button
               type="button"
               disabled={mode !== 'visual'}
               onClick={() => exec('underline')}
-              className="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-700 disabled:opacity-40 transition"
+              className="px-2 py-1 rounded-lg hover:bg-slate-200/70 text-slate-700 disabled:opacity-40 transition text-xs underline font-bold"
               title="Underline (Ctrl+U)"
             >
-              <Underline className="w-4 h-4" />
+              U
             </button>
 
             <span className="h-5 w-[1px] bg-slate-300 mx-1 hidden sm:block" />
@@ -439,28 +422,28 @@ export default function RichTextEditor({ value, onChange }: RichTextEditorProps)
               type="button"
               disabled={mode !== 'visual'}
               onClick={() => exec('insertUnorderedList')}
-              className="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-700 disabled:opacity-40 transition"
+              className="px-2 py-1 rounded-lg hover:bg-slate-200/70 text-slate-700 disabled:opacity-40 transition text-xs font-bold"
               title="Bullet List"
             >
-              <List className="w-4 h-4" />
+              Bullets
             </button>
             <button
               type="button"
               disabled={mode !== 'visual'}
               onClick={() => exec('insertOrderedList')}
-              className="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-700 disabled:opacity-40 transition"
+              className="px-2 py-1 rounded-lg hover:bg-slate-200/70 text-slate-700 disabled:opacity-40 transition text-xs font-bold"
               title="Numbered List"
             >
-              <ListOrdered className="w-4 h-4" />
+              Numbered
             </button>
             <button
               type="button"
               disabled={mode !== 'visual'}
               onClick={() => exec('formatBlock', 'BLOCKQUOTE')}
-              className="p-1.5 rounded-lg hover:bg-slate-200/70 text-slate-700 disabled:opacity-40 transition"
+              className="px-2 py-1 rounded-lg hover:bg-slate-200/70 text-slate-700 disabled:opacity-40 transition text-xs font-bold"
               title="Highlight Quote"
             >
-              <Quote className="w-4 h-4" />
+              Quote
             </button>
           </div>
 
@@ -473,7 +456,7 @@ export default function RichTextEditor({ value, onChange }: RichTextEditorProps)
                 mode === 'visual' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
               }`}
             >
-              <Eye className="w-3.5 h-3.5" /> Word Editor
+              Word Editor
             </button>
             <button
               type="button"
@@ -482,7 +465,7 @@ export default function RichTextEditor({ value, onChange }: RichTextEditorProps)
                 mode === 'html' ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-600'
               }`}
             >
-              <Code2 className="w-3.5 h-3.5" /> HTML
+              HTML
             </button>
           </div>
         </div>
@@ -498,16 +481,16 @@ export default function RichTextEditor({ value, onChange }: RichTextEditorProps)
               className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold disabled:opacity-40 transition"
               title="Selected Text Par Link Lagayein"
             >
-              <LinkIcon className="w-3.5 h-3.5" /> Link
+              Link
             </button>
             <button
               type="button"
               disabled={mode !== 'visual'}
               onClick={() => exec('unlink')}
-              className="p-1 rounded-lg hover:bg-slate-200/70 text-slate-600 disabled:opacity-40 transition"
+              className="px-2 py-1 rounded-lg hover:bg-slate-200/70 text-slate-600 text-xs font-bold disabled:opacity-40 transition"
               title="Remove Link"
             >
-              <Unlink className="w-4 h-4" />
+              Unlink
             </button>
 
             <span className="h-4 w-[1px] bg-slate-300 mx-1" />
@@ -520,7 +503,6 @@ export default function RichTextEditor({ value, onChange }: RichTextEditorProps)
               className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold disabled:opacity-40 transition"
               title="Article Ke Beech Mein Image Dalein"
             >
-              <ImagePlus className="w-3.5 h-3.5" />
               {uploading ? 'Uploading...' : 'Add Image'}
             </button>
             <input
@@ -542,7 +524,7 @@ export default function RichTextEditor({ value, onChange }: RichTextEditorProps)
                 className="flex items-center gap-1 px-2.5 py-1 rounded-md bg-white hover:bg-slate-100 text-slate-800 text-xs font-bold shadow-sm disabled:opacity-40 transition"
                 title="New Financial Table Insert Karein"
               >
-                <Table className="w-3.5 h-3.5 text-blue-600" /> Insert Table
+                Insert Table
               </button>
 
               <button
@@ -552,7 +534,7 @@ export default function RichTextEditor({ value, onChange }: RichTextEditorProps)
                 className="flex items-center gap-0.5 px-2 py-1 rounded-md bg-white hover:bg-emerald-50 text-emerald-700 text-xs font-bold shadow-sm disabled:opacity-40 transition"
                 title="Table Mein Naya Column (Col) Jodein"
               >
-                <Plus className="w-3 h-3" /> Col
+                + Col
               </button>
 
               <button
@@ -562,7 +544,7 @@ export default function RichTextEditor({ value, onChange }: RichTextEditorProps)
                 className="flex items-center gap-0.5 px-2 py-1 rounded-md bg-white hover:bg-emerald-50 text-emerald-700 text-xs font-bold shadow-sm disabled:opacity-40 transition"
                 title="Table Mein Nayi Row Jodein"
               >
-                <Plus className="w-3 h-3" /> Row
+                + Row
               </button>
 
               <button
@@ -572,7 +554,7 @@ export default function RichTextEditor({ value, onChange }: RichTextEditorProps)
                 className="flex items-center gap-0.5 px-2 py-1 rounded-md bg-white hover:bg-red-50 text-red-600 text-xs font-bold shadow-sm disabled:opacity-40 transition"
                 title="Current Column Delete Karein"
               >
-                <Minus className="w-3 h-3" /> Col
+                - Col
               </button>
 
               <button
@@ -582,13 +564,13 @@ export default function RichTextEditor({ value, onChange }: RichTextEditorProps)
                 className="flex items-center gap-0.5 px-2 py-1 rounded-md bg-white hover:bg-red-50 text-red-600 text-xs font-bold shadow-sm disabled:opacity-40 transition"
                 title="Current Row Delete Karein"
               >
-                <Minus className="w-3 h-3" /> Row
+                - Row
               </button>
             </div>
           </div>
 
           <span className="text-[11px] font-medium text-slate-400 hidden lg:inline">
-            💡 Click inside any table cell to add/delete columns & rows
+            Click inside any table cell to add/delete columns &amp; rows
           </span>
         </div>
       </div>
@@ -601,14 +583,14 @@ export default function RichTextEditor({ value, onChange }: RichTextEditorProps)
           suppressContentEditableWarning
           onInput={(e) => onChange(e.currentTarget.innerHTML)}
           className="min-h-[380px] p-5 prose prose-slate max-w-none focus:outline-none text-slate-900 leading-relaxed [&_a]:text-blue-600 [&_a]:underline [&_h2]:text-2xl [&_h2]:font-bold [&_h3]:text-xl [&_h3]:font-bold [&_blockquote]:border-l-4 [&_blockquote]:border-blue-500 [&_blockquote]:pl-4 [&_blockquote]:italic [&_table]:border-collapse [&_th]:border [&_th]:border-slate-300 [&_th]:p-2 [&_td]:border [&_td]:border-slate-300 [&_td]:p-2"
-          data-placeholder="Yahan apna article likhna shuru karein..."
+          data-placeholder=""
         />
       ) : (
         <textarea
           rows={16}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="<h2>Write raw HTML here...</h2>"
+          placeholder=""
           className="w-full p-5 font-mono text-xs bg-slate-950 text-emerald-400 focus:outline-none leading-relaxed"
         />
       )}

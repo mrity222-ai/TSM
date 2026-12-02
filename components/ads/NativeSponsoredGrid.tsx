@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { dbQuery } from '@/lib/db';
-import { ArrowRight, BookOpen, Clock } from 'lucide-react';
 
 interface RecommendedBlogItem {
   id: string;
@@ -62,7 +61,6 @@ export default async function NativeSponsoredGrid() {
       {/* Top Divider & Label */}
       <div className="border-t border-slate-200 pt-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <BookOpen className="w-3.5 h-3.5 text-blue-600" />
           <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-900">
             RECOMMENDED STORIES FOR INVESTORS
           </span>
@@ -72,7 +70,6 @@ export default async function NativeSponsoredGrid() {
           className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-600 hover:text-blue-800 transition uppercase tracking-wider"
         >
           <span>From Our Editorial Desk</span>
-          <ArrowRight className="w-3 h-3" />
         </Link>
       </div>
 
@@ -84,21 +81,11 @@ export default async function NativeSponsoredGrid() {
             href={`/${blog.categorySlug}/${blog.slug}`}
             className="group block h-full"
           >
-            <div className="group h-full flex flex-col justify-between bg-white rounded-2xl border border-slate-200/80 p-3 hover:shadow-md hover:border-slate-300 transition">
+            <div className="group h-full flex flex-col justify-between bg-white rounded-2xl border border-slate-200/80 p-4 hover:shadow-md hover:border-slate-300 transition">
               <div className="space-y-2.5">
-                {/* Rounded 16:9 Image with Floating Category Badge */}
-                <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-slate-100">
-                  <img
-                    src={blog.imageUrl}
-                    alt={blog.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-950/80 backdrop-blur-xs text-[10px] font-extrabold text-white tracking-wider uppercase shadow-xs">
-                    {blog.categoryName}
-                  </span>
-                </div>
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-slate-900 text-[10px] font-extrabold text-white tracking-wider uppercase">
+                  {blog.categoryName}
+                </span>
 
                 {/* Bold Title + 2-Line Description */}
                 <div className="space-y-1 px-0.5">
@@ -114,12 +101,11 @@ export default async function NativeSponsoredGrid() {
               {/* Bottom Author / Read Time + Pill Button */}
               <div className="pt-3 mt-2 px-0.5 border-t border-slate-100 flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 font-medium truncate">
-                  <Clock className="w-3 h-3 text-slate-400" />
                   <span>{blog.authorName.split(' ')[0]} · {blog.readTime}</span>
                 </span>
 
                 <span className="shrink-0 px-3.5 py-1.5 rounded-full border border-slate-300 group-hover:border-slate-900 group-hover:bg-slate-900 group-hover:text-white text-slate-900 text-xs font-bold transition">
-                  Read Story →
+                  Read Story
                 </span>
               </div>
             </div>

@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { Category } from '@/types/database';
-import { FolderPlus, Trash2 } from 'lucide-react';
 
 export default function CategoriesManagerPage() {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -86,7 +85,7 @@ export default function CategoriesManagerPage() {
             required
             value={name}
             onChange={(e) => handleNameChange(e.target.value)}
-            placeholder="Category Name (e.g. IPO Watch)"
+            placeholder=""
             className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900"
           />
           <input
@@ -94,14 +93,14 @@ export default function CategoriesManagerPage() {
             required
             value={slug}
             onChange={(e) => setSlug(e.target.value)}
-            placeholder="Slug (e.g. ipo-watch)"
+            placeholder=""
             className="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm text-slate-700"
           />
           <input
             type="text"
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Short SEO description (optional)"
+            placeholder=""
             className="px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900"
           />
         </div>
@@ -110,7 +109,6 @@ export default function CategoriesManagerPage() {
           disabled={loading}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold"
         >
-          <FolderPlus className="w-4 h-4" />
           {loading ? 'Adding...' : 'Add Category'}
         </button>
       </form>
@@ -135,9 +133,9 @@ export default function CategoriesManagerPage() {
                 <td className="py-3.5 px-4 text-right">
                   <button
                     onClick={() => handleDelete(cat.id)}
-                    className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg"
+                    className="px-2.5 py-1 text-xs font-semibold text-red-500 hover:bg-red-50 rounded-lg"
                   >
-                    <Trash2 className="w-4 h-4" />
+                    Delete
                   </button>
                 </td>
               </tr>

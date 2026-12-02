@@ -2,21 +2,6 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { NavItem } from '@/types/database';
-import {
-  GripVertical,
-  Plus,
-  Trash2,
-  Power,
-  ExternalLink,
-  SlidersHorizontal,
-  Layers,
-  Wrench,
-  Check,
-  Edit2,
-  X,
-  Save,
-  RefreshCw,
-} from 'lucide-react';
 
 export default function NavigationManagerPage() {
   const [activeTab, setActiveTab] = useState<'navbar' | 'tools'>('navbar');
@@ -268,8 +253,8 @@ export default function NavigationManagerPage() {
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-6">
         <div>
-          <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">
-            <SlidersHorizontal className="w-4 h-4" /> Editorial Site Architecture
+          <div className="text-xs font-bold uppercase tracking-wider text-blue-600 mb-1">
+            Editorial Site Architecture
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
             Navbar & Tools Drag-and-Drop Order
@@ -286,15 +271,14 @@ export default function NavigationManagerPage() {
             className="inline-flex items-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition"
             title="Reload Items"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} /> Refresh
+            {loading ? 'Refreshing...' : 'Refresh'}
           </button>
           <button
             type="button"
             onClick={() => setIsAdding(!isAdding)}
             className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-sm transition"
           >
-            {isAdding ? <X className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-            {isAdding ? 'Close Form' : `Add to ${activeTab === 'navbar' ? 'Navbar' : 'Tools'}`}
+            {isAdding ? 'Close Form' : `+ Add to ${activeTab === 'navbar' ? 'Navbar' : 'Tools'}`}
           </button>
         </div>
       </div>
@@ -302,12 +286,9 @@ export default function NavigationManagerPage() {
       {/* Success Toast */}
       {successToast && (
         <div className="bg-emerald-50 border border-emerald-300 text-emerald-800 px-4 py-3 rounded-xl text-xs font-bold flex items-center justify-between shadow-sm animate-fade-in">
-          <div className="flex items-center gap-2">
-            <Check className="w-4 h-4 text-emerald-600" />
-            <span>{successToast}</span>
-          </div>
-          <button onClick={() => setSuccessToast(null)} className="text-emerald-600 hover:text-emerald-800">
-            <X className="w-3.5 h-3.5" />
+          <span>{successToast}</span>
+          <button onClick={() => setSuccessToast(null)} className="text-emerald-600 hover:text-emerald-800 text-xs font-bold">
+            Close
           </button>
         </div>
       )}
@@ -326,7 +307,6 @@ export default function NavigationManagerPage() {
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <Layers className="w-4 h-4 text-blue-600" />
           <span>Header Navbar Links ({items.filter((i) => i.section_type === 'navbar').length})</span>
         </button>
         <button
@@ -341,7 +321,6 @@ export default function NavigationManagerPage() {
               : 'text-slate-600 hover:text-slate-900'
           }`}
         >
-          <Wrench className="w-4 h-4 text-emerald-600" />
           <span>Financial Tools Hub ({items.filter((i) => i.section_type === 'tools').length})</span>
         </button>
       </div>
@@ -370,7 +349,7 @@ export default function NavigationManagerPage() {
                 type="text"
                 value={newLabel}
                 onChange={(e) => setNewLabel(e.target.value)}
-                placeholder={activeTab === 'navbar' ? 'e.g. IPO & STARTUPS' : 'e.g. CAGR Calculator'}
+                placeholder=""
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-blue-500"
                 required
               />
@@ -383,7 +362,7 @@ export default function NavigationManagerPage() {
                 type="text"
                 value={newHref}
                 onChange={(e) => setNewHref(e.target.value)}
-                placeholder={activeTab === 'navbar' ? 'e.g. /ipo' : 'e.g. /tools/cagr-calculator'}
+                placeholder=""
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-blue-500"
                 required
               />
@@ -396,7 +375,7 @@ export default function NavigationManagerPage() {
                 type="text"
                 value={newBadge}
                 onChange={(e) => setNewBadge(e.target.value)}
-                placeholder="e.g. Investing, Trending, Hot"
+                placeholder=""
                 className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs text-slate-900 focus:outline-none focus:border-blue-500"
               />
             </div>
@@ -422,13 +401,12 @@ export default function NavigationManagerPage() {
 
       {/* Drag & Drop Instruction Banner */}
       <div className="flex items-center justify-between text-xs text-slate-500 bg-slate-50 border border-slate-200/80 px-4 py-2.5 rounded-xl">
-        <span className="flex items-center gap-1.5 font-medium">
-          <GripVertical className="w-3.5 h-3.5 text-slate-400" />
-          Click and hold the grip icon to drag items up or down. Order saves automatically to database.
+        <span className="font-medium">
+          Drag items up or down to reorder. Order saves automatically to database.
         </span>
         {savingOrder && (
-          <span className="text-blue-600 font-bold flex items-center gap-1">
-            <RefreshCw className="w-3 h-3 animate-spin" /> Saving sequence...
+          <span className="text-blue-600 font-bold">
+            Saving sequence...
           </span>
         )}
       </div>
@@ -459,16 +437,9 @@ export default function NavigationManagerPage() {
                   !item.is_active ? 'opacity-50 border-slate-200 bg-slate-50/50' : 'border-slate-200/90 hover:border-blue-300'
                 } ${isDragging ? 'cursor-grabbing' : 'cursor-default'}`}
               >
-                {/* Left Drag Handle + Position + Info */}
+                {/* Left Position + Info */}
                 <div className="flex items-center gap-3.5 flex-1 min-w-0">
-                  <div
-                    className="p-1.5 text-slate-400 hover:text-slate-800 hover:bg-slate-100 rounded-lg cursor-grab active:cursor-grabbing transition shrink-0"
-                    title="Drag to reorder"
-                  >
-                    <GripVertical className="w-4 h-4" />
-                  </div>
-
-                  <span className="w-6 h-6 shrink-0 flex items-center justify-center rounded-full bg-slate-100 text-slate-700 text-xs font-extrabold">
+                  <span className="w-6 h-6 shrink-0 flex items-center justify-center rounded-full bg-slate-100 text-slate-700 text-xs font-extrabold cursor-grab active:cursor-grabbing" title="Drag to reorder">
                     {index + 1}
                   </span>
 
@@ -479,21 +450,21 @@ export default function NavigationManagerPage() {
                         type="text"
                         value={editLabel}
                         onChange={(e) => setEditLabel(e.target.value)}
-                        placeholder="Label"
+                        placeholder=""
                         className="px-2.5 py-1.5 rounded-lg border border-blue-400 text-xs text-slate-900 focus:outline-none"
                       />
                       <input
                         type="text"
                         value={editHref}
                         onChange={(e) => setEditHref(e.target.value)}
-                        placeholder="URL (href)"
+                        placeholder=""
                         className="px-2.5 py-1.5 rounded-lg border border-blue-400 text-xs text-slate-900 focus:outline-none"
                       />
                       <input
                         type="text"
                         value={editBadge}
                         onChange={(e) => setEditBadge(e.target.value)}
-                        placeholder="Badge (optional)"
+                        placeholder=""
                         className="px-2.5 py-1.5 rounded-lg border border-blue-400 text-xs text-slate-900 focus:outline-none"
                       />
                     </div>
@@ -521,10 +492,10 @@ export default function NavigationManagerPage() {
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="hover:text-blue-600 transition"
+                          className="hover:text-blue-600 transition text-[11px] font-semibold"
                           title="Open Link"
                         >
-                          <ExternalLink className="w-3 h-3" />
+                          Open
                         </a>
                       </div>
                     </div>
@@ -541,7 +512,7 @@ export default function NavigationManagerPage() {
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-sm"
                         title="Save Changes"
                       >
-                        <Save className="w-3.5 h-3.5" /> Save
+                        Save
                       </button>
                       <button
                         type="button"
@@ -549,7 +520,7 @@ export default function NavigationManagerPage() {
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold transition"
                         title="Cancel"
                       >
-                        <X className="w-3.5 h-3.5" /> Cancel
+                        Cancel
                       </button>
                     </>
                   ) : (
@@ -565,7 +536,6 @@ export default function NavigationManagerPage() {
                         }`}
                         title={item.is_active ? 'Click to Hide from site' : 'Click to Make Active'}
                       >
-                        <Power className="w-3.5 h-3.5" />
                         <span>{item.is_active ? 'Active' : 'Hidden'}</span>
                       </button>
 
@@ -573,20 +543,20 @@ export default function NavigationManagerPage() {
                       <button
                         type="button"
                         onClick={() => handleStartEdit(item)}
-                        className="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition"
+                        className="px-2 py-1 text-xs font-semibold text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition"
                         title="Edit Item"
                       >
-                        <Edit2 className="w-3.5 h-3.5" />
+                        Edit
                       </button>
 
                       {/* Delete Button */}
                       <button
                         type="button"
                         onClick={() => handleDeleteItem(item.id, item.label)}
-                        className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
+                        className="px-2 py-1 text-xs font-semibold text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
                         title="Delete Item"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        Delete
                       </button>
                     </>
                   )}
