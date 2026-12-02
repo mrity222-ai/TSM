@@ -54,7 +54,7 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link href="/" className="shrink-0 group">
-            <span className="block text-[10px] font-extrabold tracking-[0.25em] text-slate-500 uppercase leading-none">
+            <span className="block text-[10px] font-extrabold tracking-[0.25em] text-slate-600 uppercase leading-none">
               THE
             </span>
             <span className="text-xl sm:text-2xl font-serif font-black tracking-tight text-slate-950 group-hover:text-blue-700 transition">

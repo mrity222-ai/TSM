@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { dbQuery, dbQueryOne } from '@/lib/db';
 import DynamicAdSlot from '@/components/ads/DynamicAdSlot';
 import { FINANCIAL_TOOLS } from '@/lib/tools/toolsData';
+import { optimizeImageUrl } from '@/lib/imageUtils';
 
 export const revalidate = 60;
 
@@ -275,6 +276,18 @@ export default async function CategoryLandingPage({
                     {currentCategory.name}
                   </span>
 
+                  {heroArticle.featured_image && (
+                    <div className="relative overflow-hidden rounded-xl aspect-16/9 bg-slate-100">
+                      <img
+                        src={optimizeImageUrl(heroArticle.featured_image, 800)}
+                        alt={heroArticle.featured_image_alt || heroArticle.title}
+                        className="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
+                        fetchPriority="high"
+                        decoding="async"
+                      />
+                    </div>
+                  )}
+
                   <div className="space-y-1.5">
                     <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-950 group-hover:text-blue-700 transition leading-snug line-clamp-2">
                       {heroArticle.title}
@@ -294,14 +307,25 @@ export default async function CategoryLandingPage({
                   <Link
                     key={item.id}
                     href={getArticleHref(item)}
-                    className="group block space-y-1 pb-3 lg:last:pb-0 lg:border-b lg:last:border-b-0 border-slate-100"
+                    className="group flex items-start justify-between gap-3 pb-3 lg:last:pb-0 lg:border-b lg:last:border-b-0 border-slate-100"
                   >
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block truncate">
-                      {item.category_name || currentCategory.name}
-                    </span>
-                    <h3 className="text-xs sm:text-[14px] font-semibold text-slate-900 group-hover:text-blue-700 transition leading-snug line-clamp-3">
-                      {item.title}
-                    </h3>
+                    <div className="min-w-0 space-y-1">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block truncate">
+                        {item.category_name || currentCategory.name}
+                      </span>
+                      <h3 className="text-xs sm:text-[14px] font-semibold text-slate-900 group-hover:text-blue-700 transition leading-snug line-clamp-3">
+                        {item.title}
+                      </h3>
+                    </div>
+                    {item.featured_image && (
+                      <img
+                        src={optimizeImageUrl(item.featured_image, 300)}
+                        alt={item.featured_image_alt || item.title}
+                        className="w-20 h-16 rounded-lg object-cover shrink-0 bg-slate-100"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
                   </Link>
                 ))}
               </div>
@@ -401,8 +425,19 @@ export default async function CategoryLandingPage({
                       <Link
                         key={article.id}
                         href={getArticleHref(article)}
-                        className="group bg-white border border-slate-200/90 rounded-xl overflow-hidden hover:shadow-sm hover:border-blue-300 transition block"
+                        className="group bg-white border border-slate-200/90 rounded-xl overflow-hidden hover:shadow-sm hover:border-blue-300 transition flex flex-col"
                       >
+                        {article.featured_image && (
+                          <div className="aspect-16/9 bg-slate-100 overflow-hidden">
+                            <img
+                              src={optimizeImageUrl(article.featured_image, 500)}
+                              alt={article.featured_image_alt || article.title}
+                              className="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        )}
                         <div className="p-4 flex-1 flex flex-col justify-between space-y-2 h-full">
                           <div className="space-y-1">
                             <div className="flex items-center justify-between text-[10px] font-extrabold uppercase">

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getAllArticles, getAllCategories } from '@/lib/db';
 import { Article } from '@/types/database';
+import { optimizeImageUrl } from '@/lib/imageUtils';
 import DynamicAdSlot from '@/components/ads/DynamicAdSlot';
 import MobileNewsFeed from '@/components/home/MobileNewsFeed';
 import { FINANCIAL_TOOLS } from '@/lib/tools/toolsData';
@@ -99,7 +100,7 @@ export default async function HomePage({
           <h1 className="text-xl sm:text-2xl font-serif font-bold text-slate-900">
             {q ? `No stories found for "${q}"` : 'Welcome to The Stock Times'}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+          <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
             Publish your first financial market report from the Admin CMS to populate this feed.
           </p>
           <Link
@@ -142,6 +143,18 @@ export default async function HomePage({
                       {heroArticle.categories?.name || 'MARKETS'}
                     </span>
 
+                    {heroArticle.featured_image && (
+                      <div className="relative overflow-hidden rounded-xl aspect-16/9 bg-slate-100">
+                        <img
+                          src={optimizeImageUrl(heroArticle.featured_image, 800)}
+                          alt={heroArticle.title}
+                          className="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
+                          fetchPriority="high"
+                          decoding="async"
+                        />
+                      </div>
+                    )}
+
                     <div className="space-y-2">
                       <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold text-slate-950 group-hover:text-blue-700 transition leading-snug">
                         {heroArticle.title}
@@ -162,14 +175,25 @@ export default async function HomePage({
                       <Link
                         key={item.id}
                         href={getArticleHref(item)}
-                        className="group block space-y-1.5 pb-3 lg:last:pb-0 lg:border-b lg:last:border-b-0 border-slate-100"
+                        className="group flex items-start justify-between gap-3 pb-3 lg:last:pb-0 lg:border-b lg:last:border-b-0 border-slate-100"
                       >
-                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block">
-                          {item.categories?.name || 'MARKETS'}
-                        </span>
-                        <h3 className="text-xs sm:text-[14px] font-semibold text-slate-900 group-hover:text-blue-700 transition leading-snug line-clamp-3">
-                          {item.title}
-                        </h3>
+                        <div className="min-w-0 space-y-1.5">
+                          <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block">
+                            {item.categories?.name || 'MARKETS'}
+                          </span>
+                          <h3 className="text-xs sm:text-[14px] font-semibold text-slate-900 group-hover:text-blue-700 transition leading-snug line-clamp-3">
+                            {item.title}
+                          </h3>
+                        </div>
+                        {item.featured_image && (
+                          <img
+                            src={optimizeImageUrl(item.featured_image, 300)}
+                            alt={item.title}
+                            className="w-20 h-16 rounded-lg object-cover shrink-0 bg-slate-100"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        )}
                       </Link>
                     ))}
                   </div>
@@ -234,7 +258,7 @@ export default async function HomePage({
                   <h2 className="text-sm sm:text-base font-extrabold text-slate-900">
                     Wealth Management Tools &amp; Calculators
                   </h2>
-                  <p className="hidden sm:block text-[11px] text-slate-500">
+                  <p className="hidden sm:block text-[11px] text-slate-600">
                     Plan SIP investments, stock averaging, loan EMIs &amp; retirement goals
                   </p>
                 </div>
@@ -299,6 +323,18 @@ export default async function HomePage({
                           {block.lead.categories?.name || block.category.name}
                         </span>
 
+                        {block.lead.featured_image && (
+                          <div className="relative overflow-hidden rounded-xl aspect-16/9 bg-slate-100">
+                            <img
+                              src={optimizeImageUrl(block.lead.featured_image, 800)}
+                              alt={block.lead.title}
+                              className="w-full h-full object-cover group-hover:scale-[1.02] transition duration-300"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          </div>
+                        )}
+
                         <div className="space-y-1.5">
                           <h3 className="text-xl sm:text-2xl lg:text-[24px] font-bold text-slate-950 group-hover:text-blue-700 transition leading-snug">
                             {block.lead.title}
@@ -318,14 +354,25 @@ export default async function HomePage({
                           <Link
                             key={item.id}
                             href={getArticleHref(item)}
-                            className="group block space-y-1 pb-3 lg:last:pb-0 lg:border-b lg:last:border-b-0 border-slate-100"
+                            className="group flex items-start justify-between gap-3 pb-3 lg:last:pb-0 lg:border-b lg:last:border-b-0 border-slate-100"
                           >
-                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block truncate">
-                              {item.categories?.name || 'MARKETS'}
-                            </span>
-                            <h4 className="text-xs sm:text-[14px] font-semibold text-slate-900 group-hover:text-blue-700 transition leading-snug line-clamp-3">
-                              {item.title}
-                            </h4>
+                            <div className="min-w-0 space-y-1">
+                              <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block truncate">
+                                {item.categories?.name || 'MARKETS'}
+                              </span>
+                              <h4 className="text-xs sm:text-[14px] font-semibold text-slate-900 group-hover:text-blue-700 transition leading-snug line-clamp-3">
+                                {item.title}
+                              </h4>
+                            </div>
+                            {item.featured_image && (
+                              <img
+                                src={optimizeImageUrl(item.featured_image, 300)}
+                                alt={item.title}
+                                className="w-20 h-16 rounded-lg object-cover shrink-0 bg-slate-100"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            )}
                           </Link>
                         ))}
                         </div>
@@ -352,7 +399,7 @@ export default async function HomePage({
                   <h2 className="text-base sm:text-xl font-extrabold text-slate-900">
                     Market Pulse &amp; Most Read Stories
                   </h2>
-                  <span className="text-[11px] font-bold text-slate-400">
+                  <span className="text-[11px] font-bold text-slate-600">
                     Real-Time Reader Interest
                   </span>
                 </div>

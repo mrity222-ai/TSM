@@ -33,7 +33,7 @@ export default function MobileBottomNav() {
               className={`flex flex-col items-center justify-center py-1.5 rounded-xl transition ${
                 isActive
                   ? 'text-[#0B1C2D] font-extrabold'
-                  : 'text-slate-500 hover:text-slate-900 font-semibold'
+                  : 'text-slate-600 hover:text-slate-900 font-semibold'
               }`}
             >
               <span className="text-[10px] tracking-tight leading-none text-center">

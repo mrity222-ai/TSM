@@ -6,11 +6,11 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-8">
         <div className="flex flex-col md:flex-row justify-between gap-8">
           <div className="max-w-md space-y-2">
-            <span className="text-[10px] font-bold tracking-[0.25em] text-slate-400 uppercase block">
+            <span className="text-[10px] font-bold tracking-[0.25em] text-slate-300 uppercase block">
               THE
             </span>
             <h3 className="text-xl font-serif font-black text-white">STOCK TIMES</h3>
-            <p className="text-xs text-slate-400 leading-relaxed pt-1">
+            <p className="text-xs text-slate-300 leading-relaxed pt-1">
               Institutional-grade financial news, global equity analysis, AI technology market intelligence, and interactive wealth tools.
             </p>
           </div>
@@ -24,7 +24,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 border-t border-slate-800 text-[11px] text-slate-500 leading-relaxed">
+        <div className="pt-6 border-t border-slate-800 text-[11px] text-slate-300 leading-relaxed">
           <strong>Regulatory Disclaimer:</strong> The Stock Times (thestocktimes.online) provides market news and financial calculators strictly for educational and informational purposes. We are not a SEBI-registered investment advisor or broker-dealer.
         </div>
       </div>

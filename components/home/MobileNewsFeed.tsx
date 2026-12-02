@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import DynamicAdSlot from '@/components/ads/DynamicAdSlot';
 import { FINANCIAL_TOOLS } from '@/lib/tools/toolsData';
+import { optimizeImageUrl } from '@/lib/imageUtils';
 
 interface MobileNewsFeedProps {
   articles: any[];
@@ -100,7 +101,7 @@ export default function MobileNewsFeed({
           <h1 className="text-lg font-serif font-bold text-slate-900">
             {q ? `No stories found for "${q}"` : 'Welcome to The Stock Times'}
           </h1>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-slate-600">
             Publish articles from your Admin CMS to populate this feed.
           </p>
         </div>
@@ -121,11 +122,23 @@ export default function MobileNewsFeed({
                 </span>
               </div>
 
+              {featuredBrief.featured_image && (
+                <div className="relative overflow-hidden rounded-xl aspect-16/9 bg-slate-100">
+                  <img
+                    src={optimizeImageUrl(featuredBrief.featured_image, 720)}
+                    alt={featuredBrief.featured_image_alt || featuredBrief.title}
+                    className="w-full h-full object-cover"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                </div>
+              )}
+
               <h1 className="text-lg font-serif font-bold leading-snug text-slate-950">
                 {featuredBrief.title}
               </h1>
 
-              <div className="flex items-center justify-between text-xs text-slate-500 pt-2 border-t border-slate-100">
+              <div className="flex items-center justify-between text-xs text-slate-600 pt-2 border-t border-slate-100">
                 <span>{featuredBrief.author_name || 'The Stock Times'}</span>
                 <span className="font-bold text-blue-600 inline-flex items-center gap-1">
                   Read Analysis
@@ -149,7 +162,7 @@ export default function MobileNewsFeed({
                   <Link
                     key={item.id}
                     href={getHref(item)}
-                    className="block py-3"
+                    className="flex items-start justify-between gap-3 py-3"
                   >
                     <div className="flex-1 min-w-0 space-y-1">
                       <span className="text-[11px] font-extrabold uppercase tracking-wider text-blue-600 block">
@@ -158,10 +171,19 @@ export default function MobileNewsFeed({
                       <h3 className="text-sm font-serif font-bold text-slate-900 leading-snug">
                         {item.title}
                       </h3>
-                      <span className="text-xs text-slate-500 block truncate">
+                      <span className="text-xs text-slate-600 block truncate">
                         {item.author_name || 'The Stock Times'}
                       </span>
                     </div>
+                    {item.featured_image && (
+                      <img
+                        src={optimizeImageUrl(item.featured_image, 300)}
+                        alt={item.featured_image_alt || item.title}
+                        className="w-20 h-16 rounded-xl object-cover shrink-0 bg-slate-100"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
                   </Link>
                 ))}
               </div>

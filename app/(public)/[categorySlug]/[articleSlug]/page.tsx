@@ -4,6 +4,7 @@ import { Metadata } from 'next';
 import { dbQuery, dbQueryOne } from '@/lib/db';
 import DynamicAdSlot from '@/components/ads/DynamicAdSlot';
 import { FINANCIAL_TOOLS } from '@/lib/tools/toolsData';
+import { optimizeImageUrl } from '@/lib/imageUtils';
 
 export const revalidate = 60;
 
@@ -270,6 +271,19 @@ export default async function ArticleDetailPage({
               </div>
             </div>
           </header>
+
+          {/* Article Featured Cover Image */}
+          {article.featured_image && (
+            <figure className="overflow-hidden rounded-2xl bg-slate-100 aspect-16/9">
+              <img
+                src={optimizeImageUrl(article.featured_image, 960)}
+                alt={article.featured_image_alt || article.title}
+                className="w-full h-full object-cover"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </figure>
+          )}
 
           {/* AEO Direct Answer Box */}
           {article.direct_answer && (
